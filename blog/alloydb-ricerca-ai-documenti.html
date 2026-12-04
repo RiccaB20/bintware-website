@@ -107,12 +107,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../css/style.css">
-
-<style>
-  .article-body h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:32px 0 14px;color:var(--ink);letter-spacing:-0.01em}
-
-  .article-body figure img{display:block;width:100%;height:auto}
-</style>
 <script type="speculationrules">
 {
   "prefetch": [{
@@ -129,6 +123,7 @@
 </script>
 </head>
 <body>
+<div class="reading-progress"></div>
 
 <!-- NAV -->
 <a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
@@ -188,7 +183,23 @@
     <p>Immagina un utente che fa una domanda al sistema. Il sistema trova il documento giusto — proprio quello che serviva. Ma la risposta che l'AI costruisce <em>su quel documento</em> è sbagliata. Fonte giusta, risposta sbagliata. Com'è possibile?</p>
 
 <figure>
-  <img src="../asset/img/diagramma-ricerca-ai.webp" alt="Schema: da una domanda il sistema trova la fonte giusta, ma la risposta può comunque essere giusta o sbagliata; tre cause invisibili da sole" width="662" height="318">
+  <div class="live-visual-stage">
+    <img src="../asset/img/diagramma-ricerca-ai.webp" alt="Schema: da una domanda il sistema trova la fonte giusta, ma la risposta può comunque essere giusta o sbagliata; tre cause invisibili da sole" width="662" height="318" loading="lazy" decoding="async">
+    <svg class="live-visual-overlay" viewBox="0 0 662 318" aria-hidden="true">
+      <g style="color: oklch(0.72 0.12 240)">
+        <circle class="sip-pkt rag-pkt-1" cx="178" cy="130" r="3.5" fill="currentColor"/>
+        <circle class="sip-pkt rag-pkt-2" cx="178" cy="130" r="3.5" fill="currentColor"/>
+      </g>
+      <rect class="rag-ok-glow" x="480" y="40" width="150" height="54" rx="10" fill="none" stroke="oklch(0.78 0.16 55)" stroke-width="2.5"/>
+      <rect class="rag-cause-1" x="480" y="232" width="118" height="3.5" rx="1.75" fill="oklch(0.78 0.16 55)"/>
+      <rect class="rag-cause-2" x="480" y="239.5" width="94" height="3.5" rx="1.75" fill="oklch(0.78 0.16 55)"/>
+      <rect class="rag-cause-3" x="480" y="247" width="76" height="3.5" rx="1.75" fill="oklch(0.78 0.16 55)"/>
+    </svg>
+  </div>
+  <figcaption class="figure-bar">
+    <span>Fonte giusta vs risposta giusta: tre piccole anomalie sommate cambiano l'esito</span>
+    <button type="button" class="anim-pause-btn" data-anim-toggle>Pausa animazione</button>
+  </figcaption>
 </figure>
 
 <p>È possibile perché «trovare un testo» e «capire una domanda» sono due cose diverse, e farle combaciare su dati veri — non sugli esempi puliti dei tutorial — è esattamente dove nascono i problemi. Funziona tutto nella demo. Poi arrivano i documenti veri dell'azienda, con il loro linguaggio, le loro abbreviazioni, il loro disordine.</p>
@@ -199,7 +210,7 @@
 
     <p>Trovarli ha richiesto sessioni intere di analisi. Ma ogni volta che ne isolavamo uno e lo risolvevamo, quel pezzo diventava qualità in più per chiunque usi il sistema. È un lavoro che non finisce in uno screenshot: finisce in una risposta che, semplicemente, è giusta.</p>
 
-    <blockquote style="margin:32px 0;padding:20px 28px;border-left:3px solid var(--accent, rgba(255,255,255,.4));font-style:italic;color:var(--ink);font-size:18px;line-height:1.6;background:rgba(255,255,255,.02);border-radius:0 8px 8px 0">La parte facile è far rispondere l'AI. La parte difficile è farla rispondere bene sui tuoi dati, in modo prevedibile, ogni volta.</blockquote>
+    <blockquote>La parte facile è far rispondere l'AI. La parte difficile è farla rispondere bene sui tuoi dati, in modo prevedibile, ogni volta.</blockquote>
 
     <h2>Lo stesso bisogno cambia forma</h2>
 

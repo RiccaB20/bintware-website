@@ -107,22 +107,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../css/style.css">
-
-<style>
-  .article-body table.numbers{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
-  .article-body table.numbers th,
-  .article-body table.numbers td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line, rgba(255,255,255,.08))}
-  .article-body table.numbers th{font-family:'Space Grotesk',sans-serif;font-weight:500;color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-  .article-body table.numbers td{color:var(--ink-dim)}
-  .article-body table.numbers tr:last-child td{border-bottom:none}
-  .article-body table.numbers .total{font-weight:600;color:var(--ink)}
-
-  .calc-box{margin:28px 0;padding:24px;border:1px solid var(--line, rgba(255,255,255,.12));border-radius:12px;background:rgba(255,255,255,.02)}
-  .calc-box .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:8px}
-  .calc-box .formula{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--ink);line-height:1.6}
-
-  .article-body h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:32px 0 14px;color:var(--ink);letter-spacing:-0.01em}
-</style>
 <script type="speculationrules">
 {
   "prefetch": [{
@@ -139,6 +123,7 @@
 </script>
 </head>
 <body>
+<div class="reading-progress"></div>
 
 <!-- NAV -->
 <a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
@@ -208,23 +193,23 @@
       <tbody>
         <tr>
           <td>Chi non trova risposta al primo tentativo <strong>non riprova</strong></td>
-          <td>~85%</td>
+          <td class="stat-cell">~85%<span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--pct:0.85"></span></span></td>
         </tr>
         <tr>
           <td>Chi finisce in una segreteria tradizionale <strong>riattacca senza lasciare messaggio</strong></td>
-          <td>~80%</td>
+          <td class="stat-cell">~80%<span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--pct:0.80"></span></span></td>
         </tr>
         <tr>
           <td>Chi non riceve risposta <strong>chiama subito un concorrente</strong></td>
-          <td>~62%</td>
+          <td class="stat-cell">~62%<span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--pct:0.62"></span></span></td>
         </tr>
         <tr>
           <td>Chi compra o prenota <strong>dalla prima azienda che risponde</strong></td>
-          <td>~78%</td>
+          <td class="stat-cell">~78%<span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--pct:0.78"></span></span></td>
         </tr>
         <tr>
           <td>Recensioni a 1 stella che citano <strong>chiamate senza risposta</strong> o richiami mancati</td>
-          <td>~37%</td>
+          <td class="stat-cell">~37%<span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--pct:0.37"></span></span></td>
         </tr>
       </tbody>
     </table>
@@ -246,7 +231,7 @@
 
     <p>Questa è la ragione per cui la segreteria telefonica classica, in questo contesto, non funziona: anche nel caso raro in cui il cliente lasci un messaggio, introduce per costruzione un ritardo — si ascolta "dopo", si richiama "appena possibile" — che è esattamente ciò che il valore della chiamata non tollera. E il menu automatico "prema 1, prema 2" non se la passa meglio: non capisce cosa vuole chi chiama, lo costringe in percorsi rigidi, e infatti quasi tutti premono zero per cercare un essere umano.</p>
 
-    <blockquote style="margin:32px 0;padding:20px 28px;border-left:3px solid var(--accent, rgba(255,255,255,.4));font-style:italic;color:var(--ink);font-size:18px;line-height:1.6;background:rgba(255,255,255,.02);border-radius:0 8px 8px 0">La segreteria "gratuita" del gestore telefonico è, paradossalmente, lo strumento più costoso dell'azienda: non costa niente in bolletta e costa moltissimo in clienti mai diventati tali.</blockquote>
+    <blockquote>La segreteria "gratuita" del gestore telefonico è, paradossalmente, lo strumento più costoso dell'azienda: non costa niente in bolletta e costa moltissimo in clienti mai diventati tali.</blockquote>
 
     <h2>Quanto costa a te: la formula</h2>
 

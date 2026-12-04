@@ -119,6 +119,7 @@
 </script>
 </head>
 <body>
+<div class="reading-progress"></div>
 
 <!-- NAV -->
 <a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
@@ -188,7 +189,10 @@
           </g>
         </svg>
       </div>
-      <figcaption>Due flussi paralleli e indipendenti tra telefono e Vertex AI · Bintware AI Gateway</figcaption>
+      <figcaption class="figure-bar">
+        <span>Due flussi paralleli e indipendenti tra telefono e Vertex AI · Bintware AI Gateway</span>
+        <button type="button" class="anim-pause-btn" data-anim-toggle>Pausa animazione</button>
+      </figcaption>
     </figure>
 
     <p>Quando un cliente ci chiede di mettere un'AI vocale al posto del centralino, la prima cosa che dobbiamo spiegare è che il problema più difficile non è il modello — quello esiste già, lo dà Google. Il problema è il <em>traduttore</em> che sta in mezzo: tra il formato della rete telefonica e l'AI di Google ci sono trent'anni di stack diversi che non si parlano. Ed è lì che lavoriamo.</p>

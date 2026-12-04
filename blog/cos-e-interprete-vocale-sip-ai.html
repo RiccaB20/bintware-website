@@ -107,12 +107,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../css/style.css">
-
-<style>
-  .article-body h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:32px 0 14px;color:var(--ink);letter-spacing:-0.01em}
-
-  .article-body figure img{display:block;width:100%;height:auto}
-</style>
 <script type="speculationrules">
 {
   "prefetch": [{
@@ -129,6 +123,7 @@
 </script>
 </head>
 <body>
+<div class="reading-progress"></div>
 
 <!-- NAV -->
 <a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
@@ -190,7 +185,29 @@
     <p>Il problema è che questi due mondi, da soli, non si capiscono. Il telefono non «parla AI». L'AI non «parla telefono». Serve qualcuno in mezzo che faccia da traduttore.</p>
 
 <figure>
-  <img src="../asset/img/diagramma-interprete-sip-ai.webp" alt="Schema: il telefono e l'AI con l'interprete vocale in mezzo che traduce la voce nei due sensi in tempo reale" width="662" height="300">
+  <div class="live-visual-stage">
+    <img src="../asset/img/diagramma-interprete-sip-ai.webp" alt="Schema: il telefono e l'AI con l'interprete vocale in mezzo che traduce la voce nei due sensi in tempo reale" width="662" height="300" loading="lazy" decoding="async">
+    <svg class="live-visual-overlay" viewBox="0 0 662 300" aria-hidden="true">
+      <circle class="interp-ring" cx="276" cy="48" r="8" fill="none" stroke="oklch(0.78 0.16 55)" stroke-width="1.75"/>
+      <circle class="interp-ring" cx="555" cy="121" r="20" fill="none" stroke="oklch(0.72 0.12 240)" stroke-width="1.75"/>
+      <g style="color: oklch(0.78 0.16 55)">
+        <circle class="sip-pkt interp-pkt-r1" cx="184" cy="118" r="3.5" fill="currentColor"/>
+        <circle class="sip-pkt interp-pkt-r2" cx="184" cy="118" r="3.5" fill="currentColor"/>
+        <circle class="sip-pkt interp-pkt-r1" cx="432" cy="118" r="3.5" fill="currentColor"/>
+        <circle class="sip-pkt interp-pkt-r2" cx="432" cy="118" r="3.5" fill="currentColor"/>
+      </g>
+      <g style="color: oklch(0.72 0.12 240)">
+        <circle class="sip-pkt interp-pkt-l1" cx="477" cy="147" r="3.5" fill="currentColor"/>
+        <circle class="sip-pkt interp-pkt-l2" cx="477" cy="147" r="3.5" fill="currentColor"/>
+        <circle class="sip-pkt interp-pkt-l1" cx="229" cy="147" r="3.5" fill="currentColor"/>
+        <circle class="sip-pkt interp-pkt-l2" cx="229" cy="147" r="3.5" fill="currentColor"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="figure-bar">
+    <span>Flusso vocale bidirezionale in tempo reale tra telefono e AI</span>
+    <button type="button" class="anim-pause-btn" data-anim-toggle>Pausa animazione</button>
+  </figcaption>
 </figure>
 
 <h2>L'interprete in mezzo alla telefonata</h2>
@@ -205,7 +222,7 @@
 
     <p>Se la risposta arriva mezzo secondo troppo tardi, sembra rotto. Se non gestisce bene l'interruzione di chi sta dall'altra parte, sembra stupido. È in questi dettagli — invisibili quando funzionano, fastidiosissimi quando no — che si gioca tutta la qualità. Non è magia: è ingegneria fatta bene su una cosa che sembra banale solo finché non provi a costruirla.</p>
 
-    <blockquote style="margin:32px 0;padding:20px 28px;border-left:3px solid var(--accent, rgba(255,255,255,.4));font-style:italic;color:var(--ink);font-size:18px;line-height:1.6;background:rgba(255,255,255,.02);border-radius:0 8px 8px 0">Il valore non è «c'è un'AI». Il valore è che la conversazione sembri naturale a chi ha in mano il telefono.</blockquote>
+    <blockquote>Il valore non è «c'è un'AI». Il valore è che la conversazione sembri naturale a chi ha in mano il telefono.</blockquote>
 
     <h2>A cosa serve, in pratica</h2>
 

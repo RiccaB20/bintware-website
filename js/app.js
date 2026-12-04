@@ -118,6 +118,60 @@
     });
   })();
 
+  // BLOG READING PROGRESS FALLBACK (only when CSS animation-timeline: scroll() is unsupported)
+  (function(){
+    const bar = document.querySelector('.reading-progress');
+    if(!bar) return;
+    if(typeof window.matchMedia === 'function' && !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    if(typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()')) return;
+    function update(){
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollable)) : 0;
+      bar.style.transform = `scaleX(${pct})`;
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  })();
+
+  // BLOG SCROLL-REVEAL FALLBACK (only when CSS view() + animation-range: entry are unsupported)
+  (function(){
+    const body = document.querySelector('.article-body');
+    if(!body) return;
+    if(typeof window.matchMedia === 'function' && !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    if(typeof CSS !== 'undefined' && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) return;
+    if(!('IntersectionObserver' in window)) return;
+    const targets = body.querySelectorAll('h2, blockquote, .table-scroll, .calc-box, figure:not(:first-child)');
+    if(!targets.length) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    targets.forEach((el) => {
+      if(el.getBoundingClientRect().top >= vh * 0.92){
+        el.classList.add('js-blog-reveal');
+        io.observe(el);
+      }
+    });
+  })();
+
+  // PAUSE / RESUME CONTROL FOR PERSISTENT ANIMATED DIAGRAMS (WCAG 2.2.2)
+  (function(){
+    document.querySelectorAll('[data-anim-toggle]').forEach((btn) => {
+      const fig = btn.closest('figure');
+      if(!fig) return;
+      btn.addEventListener('click', () => {
+        const paused = fig.classList.toggle('is-paused');
+        btn.textContent = paused ? 'Riprendi animazione' : 'Pausa animazione';
+      });
+    });
+  })();
+
   // COPY BUTTON (Invoker Commands + single fallback + VoiceOver repeat dedup)
   (function(){
     const timers = new WeakMap();
