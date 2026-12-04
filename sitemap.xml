@@ -4,24 +4,18 @@
 
   <url>
     <loc>https://bintware.com/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://bintware.com/asset/img/logo-bintware-v2.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bintware.com/asset/img/logo-ai-gateway.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bintware.com/asset/img/diagramma-sip-vertex.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bintware.com/asset/img/scenario-scuola.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bintware.com/asset/img/scenario-voicemail.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bintware.com/asset/img/scenario-sanita.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bintware.com/asset/img/scenario-scuola.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bintware.com/asset/img/scenario-legale.webp</image:loc>
@@ -29,13 +23,16 @@
   </url>
 
   <url>
-    <loc>https://bintware.com/blog.html</loc>
-    <lastmod>2026-05-15</lastmod>
+    <loc>https://bintware.com/prezzi.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 
   <url>
-    <loc>https://bintware.com/blog/interprete-sip-vertex-ai.html</loc>
-    <lastmod>2026-05-01</lastmod>
+    <loc>https://bintware.com/tecnologia-e-sicurezza.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://bintware.com/asset/img/logo-ai-gateway.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://bintware.com/asset/img/diagramma-sip-vertex.webp</image:loc>
     </image:image>
@@ -43,7 +40,7 @@
 
   <url>
     <loc>https://bintware.com/voicemail-aziendale.html</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://bintware.com/asset/img/scenario-voicemail.webp</image:loc>
     </image:image>
@@ -51,25 +48,38 @@
 
   <url>
     <loc>https://bintware.com/secondo-paio-orecchie.html</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://bintware.com/asset/img/scenario-sanita.webp</image:loc>
     </image:image>
   </url>
 
   <url>
-    <loc>https://bintware.com/easeaccess/privacy.html</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>https://bintware.com/blog.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 
   <url>
-    <loc>https://bintware.com/easeaccess/supporto.html</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>https://bintware.com/blog/economia-chiamate-perse.html</loc>
+    <lastmod>2026-07-06</lastmod>
+  </url>
+
+  <url>
+    <loc>https://bintware.com/blog/voicemail-hotel-multilingue.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+
+  <url>
+    <loc>https://bintware.com/blog/cos-e-interprete-vocale-sip-ai.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://bintware.com/asset/img/diagramma-interprete-sip-ai.webp</image:loc>
+    </image:image>
   </url>
 
   <url>
     <loc>https://bintware.com/blog/voicemail-concessionarie-auto.html</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
 
   <url>
@@ -81,21 +91,21 @@
   </url>
 
   <url>
-    <loc>https://bintware.com/blog/cos-e-interprete-vocale-sip-ai.html</loc>
-    <lastmod>2026-05-15</lastmod>
+    <loc>https://bintware.com/blog/interprete-sip-vertex-ai.html</loc>
+    <lastmod>2026-05-01</lastmod>
     <image:image>
-      <image:loc>https://bintware.com/asset/img/diagramma-interprete-sip-ai.webp</image:loc>
+      <image:loc>https://bintware.com/asset/img/diagramma-sip-vertex.webp</image:loc>
     </image:image>
   </url>
 
   <url>
-    <loc>https://bintware.com/blog/voicemail-hotel-multilingue.html</loc>
-    <lastmod>2026-07-06</lastmod>
+    <loc>https://bintware.com/easeaccess/privacy.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 
   <url>
-    <loc>https://bintware.com/blog/economia-chiamate-perse.html</loc>
-    <lastmod>2026-07-06</lastmod>
+    <loc>https://bintware.com/easeaccess/supporto.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 
 </urlset>

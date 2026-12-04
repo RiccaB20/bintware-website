@@ -124,46 +124,51 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../css/style.css">
 <style>
-  .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:28px 0 36px}
-  .support-card{padding:24px;border:1px solid var(--line-soft);border-radius:12px;background:var(--bg-2)}
-  .support-card .sc-tag{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;display:block}
-  .support-card h3{font-family:var(--display);font-size:20px;font-weight:500;margin:0 0 10px;color:var(--ink)}
-  .support-card p{font-size:15px;line-height:1.6;color:var(--ink-dim);margin:0}
-  .faq-list{margin:24px 0 36px}
-  .faq-item{border-bottom:1px solid var(--line-soft);padding:20px 0}
-  .faq-item summary{font-family:var(--display);font-size:18px;font-weight:500;cursor:pointer;list-style:none;padding-right:32px;position:relative;color:var(--ink);line-height:1.35}
-  .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{content:"+";position:absolute;right:0;top:0;font-size:22px;color:var(--accent);transition:transform .2s}
-  .faq-item[open] summary::after{content:"−"}
-  .faq-item .answer{padding-top:14px;font-size:16px;line-height:1.65;color:var(--ink-dim)}
-  .faq-item .answer p{font-size:16px;line-height:1.65;color:var(--ink-dim);margin:0 0 12px}
-  .faq-item .answer p:last-child{margin-bottom:0}
+  .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.125rem;margin:1.75rem 0 2.25rem}
+  .support-card{padding:1.5rem;border:1px solid var(--line-soft);border-radius:0.75rem;background:var(--bg-2)}
+  .support-card .sc-tag{font-family:var(--mono);font-size:0.75rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;display:block}
+  .support-card h3{font-family:var(--display);font-size:1.25rem;font-weight:500;margin:0 0 0.625rem;color:var(--ink)}
+  .support-card p{font-size:0.9375rem;line-height:1.6;color:var(--ink-dim);margin:0}
 </style>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/#*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="top">
+<a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
+
+<nav class="top" aria-label="Principale">
   <div class="inner">
     <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <a href="../index.html" class="logo">
-      <img class="brand-logo" src="../asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+    <a href="/" class="logo">
+      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" fetchpriority="high">
       <span>Bintware</span>
     </a>
     <div class="links" id="nav-links">
-      <a href="../index.html#prodotto">Cosa facciamo</a>
-      <a href="../index.html#capacita">Soluzioni</a>
-      <a href="../index.html#tecnologia">Tecnologia</a>
-      <a href="../index.html#casi">Casi d'uso</a>
-      <a href="../index.html#lavoriamo">Come iniziare</a>
-      <a href="../index.html#listino">Prezzi</a>
-      <a href="../blog.html">Blog</a>
-      <a href="../index.html#contatti">Contatti</a>
+      <a href="/#casi">Casi d'uso</a>
+      <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+      <a href="/prezzi.html">Prezzi</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/#contatti">Contatti</a>
     </div>
-    <a href="privacy.html" class="btn">Privacy App →</a>
+    <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Valuta il tuo caso</a>
   </div>
 </nav>
 
+<main id="contenuto">
 <!-- ARTICLE HERO -->
 <header class="article-hero">
   <div class="wrap">
@@ -185,7 +190,7 @@
 
     <div class="callout-banner" style="margin-top:0;margin-bottom:36px">
       <span class="cb-kicker">Contatto Diretto Assistenza Tecnica (Lun–Ven · 09:00–18:00 CET)</span>
-      <h3>Hai bisogno di aiuto con l'accesso, la VPN o una funzione dell'app?</h3>
+      <h2 style="font-size:1.375rem;margin:0">Hai bisogno di aiuto con l'accesso, la VPN o una funzione dell'app?</h2>
       <p>Scrivici direttamente indicando il tuo <strong>Nome Progetto</strong> e il modello del telefono: prendiamo in carico ogni segnalazione entro <strong>1 giorno lavorativo</strong>.<br>
       <strong>Email Supporto &amp; Assistenza:</strong> <a href="mailto:r.baldacci@bintware.com?subject=Supporto%20EaseAccess%20AI">r.baldacci@bintware.com</a> · <strong>Engineering &amp; Infrastruttura:</strong> <a href="mailto:l.baldacci@bintware.com?subject=Supporto%20Tecnico%20EaseAccess%20AI">l.baldacci@bintware.com</a></p>
     </div>
@@ -287,24 +292,28 @@
 <div class="article-footer">
   <div class="wrap">
     <a href="privacy.html" class="article-back">Leggi l'Informativa Privacy di EaseAccess AI →</a>
-    <a href="../index.html" class="article-back">← Torna alla home di Bintware</a>
+    <a href="/" class="article-back">← Torna alla home di Bintware</a>
   </div>
 </div>
+</main>
+
 
 <!-- FOOTER -->
 <footer class="foot">
   <div class="wrap">
     <div class="inner">
-      <a href="../index.html" class="logo">
-        <img class="brand-logo" src="../asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+      <a href="/" class="logo">
+        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" loading="lazy" decoding="async">
         <span>Bintware</span>
       </a>
-      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
-        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci</span>
-        <span>P.IVA IT 07207160487</span>
-        <span>Stack: Google Cloud · Vertex AI (Milano UE)</span>
-        <a href="privacy.html" style="color:var(--ink-mute)">Privacy EaseAccess</a>
-        <a href="../privacy.html" style="color:var(--ink-mute)">Privacy Sito</a>
+      <div class="foot-links">
+        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci · P.IVA IT 07207160487</span>
+        <span>Dati in UE (Milano) · Fatto in Italia</span>
+        <a href="/prezzi.html">Prezzi</a>
+        <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+        <a href="/easeaccess/supporto.html">App EaseAccess: Supporto</a>
+        <a href="/easeaccess/privacy.html">Privacy App</a>
+        <a href="/privacy.html">Privacy Sito</a>
       </div>
     </div>
   </div>

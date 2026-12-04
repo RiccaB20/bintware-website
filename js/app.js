@@ -1,56 +1,39 @@
-  // WAVEFORM
+  // WAVEFORM (Hero live voice example)
   (function(){
     const wave = document.getElementById('wave');
     if(!wave) return;
     const N = 64;
     const frag = document.createDocumentFragment();
-    for(let i=0;i<N;i++){
+    for(let i = 0; i < N; i++){
       const b = document.createElement('span');
       b.className = 'bar';
-      const center = Math.abs(i - N/2) / (N/2);
-      const h = Math.max(0.25, (1 - center*center) * (0.5 + Math.random()*0.8));
+      const center = Math.abs(i - N / 2) / (N / 2);
+      const h = Math.max(0.25, (1 - center * center) * (0.5 + Math.random() * 0.8));
       b.style.setProperty('--h', h.toFixed(2));
-      b.style.setProperty('--d', (0.6 + Math.random()*1.1).toFixed(2) + 's');
-      b.style.animationDelay = (-Math.random()*2) + 's';
+      b.style.setProperty('--d', (0.6 + Math.random() * 1.1).toFixed(2) + 's');
+      b.style.animationDelay = (-Math.random() * 2) + 's';
       frag.appendChild(b);
     }
     wave.appendChild(frag);
   })();
 
-  // CALL TIMER
+  // CALL TIMER (Hero live voice example)
   (function(){
     const el = document.getElementById('callTimer');
     if(!el) return;
     let s = 42;
-    setInterval(()=>{
+    setInterval(() => {
       if(document.hidden) return;
       s++;
-      const m = String(Math.floor(s/60)).padStart(2,'0');
-      const ss = String(s%60).padStart(2,'0');
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
       el.textContent = `${m}:${ss}`;
-    },1000);
+    }, 1000);
   })();
 
-  // CHART BARS
+  // REVEAL ON SCROLL
   (function(){
-    const c = document.getElementById('chart');
-    if(!c) return;
-    const N = 24;
-    const frag = document.createDocumentFragment();
-    for(let i=0;i<N;i++){
-      const b = document.createElement('span');
-      b.className = 'bar';
-      const h = 20 + Math.round(40 + Math.sin(i/2)*30 + Math.random()*20);
-      b.style.height = Math.min(h,100) + '%';
-      b.style.opacity = (0.35 + (h/120)).toFixed(2);
-      frag.appendChild(b);
-    }
-    c.appendChild(frag);
-  })();
-
-  // REVEAL ON SCROLL (Chrome-safe: preserves sticky headers and hash navigation)
-  (function(){
-    const SELECTORS = '.section-head, .feature .viz, .use, .work-card, .metric, .price-row, .contact-card, .use-rest, .arch-explainer';
+    const SELECTORS = '.section-head, .feature .viz, .use, .work-card, .metric, .scenario-card, .contact-card, .use-rest, .arch-explainer';
     const els = document.querySelectorAll(SELECTORS);
     if(!els.length) return;
     if(!('IntersectionObserver' in window)){
@@ -58,14 +41,14 @@
       return;
     }
     const vh = window.innerHeight || document.documentElement.clientHeight;
-    const io = new IntersectionObserver((entries)=>{
+    const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if(e.isIntersecting){
           e.target.classList.add('is-visible');
           io.unobserve(e.target);
         }
       });
-    }, {threshold:0.04, rootMargin:'0px 0px -20px 0px'});
+    }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
 
     els.forEach(el => {
       const rect = el.getBoundingClientRect();
@@ -104,16 +87,102 @@
     });
   })();
 
-  // Smooth scroll for hash links (reveals target section immediately)
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{
-    a.addEventListener('click', (e)=>{
+  // HIDE TOP NAVBAR ON SCROLL DOWN (Fallback where CSS scroll-state queries aren't supported)
+  (function(){
+    if(typeof CSS !== 'undefined' && CSS.supports && CSS.supports('container-type', 'scroll-state')) return;
+    const bar = document.querySelector('nav.top');
+    if(!bar) return;
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.max(0, Math.min(window.scrollY, maxY));
+      if(y === lastY) return;
+      bar.classList.toggle('is-hidden', y > lastY && y > bar.offsetHeight);
+      lastY = y;
+    }, { passive: true });
+  })();
+
+  // DUAL-REGISTER .VIZ TOGGLE (Vista pratica | Dietro le quinte)
+  (function(){
+    document.querySelectorAll('.viz-toggle').forEach((group) => {
+      const viz = group.closest('.viz');
+      if(!viz) return;
+      const buttons = group.querySelectorAll('.viz-toggle-btn');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-target-view') || 'plain';
+          viz.setAttribute('data-view', mode);
+          buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        });
+      });
+    });
+  })();
+
+  // COPY BUTTON (Invoker Commands + single fallback + VoiceOver repeat dedup)
+  (function(){
+    const timers = new WeakMap();
+    let lastMessage = '';
+
+    function report(button, ok){
+      const tip = button.nextElementSibling;
+      clearTimeout(timers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      let message = ok ? 'Link copiato' : 'Copia non riuscita';
+      if(message === lastMessage) message += '\u00A0';
+      lastMessage = message;
+      if(tip) tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      if(tip) requestAnimationFrame(() => { tip.textContent = message; });
+      timers.set(button, setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        if(tip) tip.textContent = '';
+      }, 2200));
+    }
+
+    async function copyFromTarget(button, target){
+      if(!target) return;
+      const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+      if(!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        report(button, true);
+      } catch {
+        report(button, false);
+      }
+    }
+
+    if('CommandEvent' in window){
+      document.addEventListener('command', (event) => {
+        if(event.command === '--copy') copyFromTarget(event.source, event.target);
+      }, true);
+    } else {
+      document.addEventListener('click', (event) => {
+        if(event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if(!button) return;
+        const target = document.getElementById(button.getAttribute('commandfor'));
+        if(target) copyFromTarget(button, target);
+      });
+    }
+
+    document.querySelectorAll('[data-print-sheet]').forEach((btn) => {
+      btn.addEventListener('click', () => window.print());
+    });
+  })();
+
+  // SMOOTH SCROLL FOR SAME-PAGE HASH LINKS
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
       const id = a.getAttribute('href').slice(1);
       if(!id) return;
       const el = document.getElementById(id);
       if(el){
         e.preventDefault();
         document.querySelectorAll('.fade-in:not(.is-visible)').forEach(node => node.classList.add('is-visible'));
-        el.scrollIntoView({behavior:'smooth', block:'start'});
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         if(history.pushState){
           history.pushState(null, '', '#' + id);
         }
@@ -146,7 +215,7 @@
     });
   })();
 
-  // COOKIE CONSENT BANNER — GDPR / Consent Mode v2 (con revoca effettiva e pulizia cookie _ga*)
+  // COOKIE CONSENT BANNER — GDPR / Consent Mode v2
   (function(){
     const KEY = 'bw_consent';
     const GA_ID = 'G-8D715JET3M';
@@ -157,15 +226,14 @@
 
     function safeSetConsent(val){
       try {
-        if (val === null) localStorage.removeItem(KEY);
+        if(val === null) localStorage.removeItem(KEY);
         else localStorage.setItem(KEY, val);
       } catch(e){}
     }
 
-    // Cancella attivamente i cookie analitici (_ga, _ga_*, _gid, _gat) su path e varianti di dominio
     function clearAnalyticsCookies(){
       window['ga-disable-' + GA_ID] = true;
-      if (typeof gtag === 'function') {
+      if(typeof gtag === 'function'){
         gtag('consent', 'update', {
           'ad_storage': 'denied',
           'ad_user_data': 'denied',
@@ -177,7 +245,7 @@
       try {
         document.cookie.split(';').forEach(function(c){
           const name = c.split('=')[0].trim();
-          if (name.indexOf('_ga') === 0 || name.indexOf('_gid') === 0 || name.indexOf('_gat') === 0) {
+          if(name.indexOf('_ga') === 0 || name.indexOf('_gid') === 0 || name.indexOf('_gat') === 0){
             names.add(name);
           }
         });
@@ -186,7 +254,7 @@
       const host = location.hostname || '';
       const domains = ['', host, '.' + host];
       const parts = host.split('.');
-      if (parts.length >= 2) {
+      if(parts.length >= 2){
         const rootDomain = parts.slice(-2).join('.');
         domains.push(rootDomain, '.' + rootDomain);
       }
@@ -204,7 +272,7 @@
 
     function showBanner(){
       const existing = document.querySelector('.cookie-banner');
-      if (existing) existing.remove();
+      if(existing) existing.remove();
 
       const b = document.createElement('div');
       b.className = 'cookie-banner';
@@ -220,9 +288,9 @@
 
       function decide(value){
         safeSetConsent(value);
-        if (value === 'granted') {
+        if(value === 'granted'){
           window['ga-disable-' + GA_ID] = false;
-          if (typeof gtag === 'function') {
+          if(typeof gtag === 'function'){
             gtag('consent', 'update', { 'analytics_storage': 'granted' });
           }
         } else {
@@ -234,14 +302,12 @@
       b.querySelector('.cb-reject').addEventListener('click', function(){ decide('denied'); });
     }
 
-    // Aggiunge nel footer di ogni pagina il link per riaprire/revocare le preferenze cookie (Linee guida Garante Privacy)
     function injectFooterResetLink(){
-      const footLinksContainer = document.querySelector('footer.foot .inner > div:last-child');
-      if (!footLinksContainer || footLinksContainer.querySelector('[data-cookie-reset]')) return;
+      const footLinksContainer = document.querySelector('footer.foot .foot-links') || document.querySelector('footer.foot .inner > div:last-child');
+      if(!footLinksContainer || footLinksContainer.querySelector('[data-cookie-reset]')) return;
       const btn = document.createElement('a');
       btn.href = '#preferenze-cookie';
       btn.setAttribute('data-cookie-reset', 'true');
-      btn.style.color = 'var(--ink-mute)';
       btn.textContent = 'Preferenze cookie';
       btn.addEventListener('click', function(e){
         e.preventDefault();
@@ -250,7 +316,6 @@
       footLinksContainer.appendChild(btn);
     }
 
-    // Esposta globalmente per permettere all'utente di revocare il consenso e riaprire il banner
     window.bwCookieReset = function(){
       safeSetConsent(null);
       clearAnalyticsCookies();
@@ -260,21 +325,21 @@
     function init(){
       injectFooterResetLink();
       const stored = safeGetConsent();
-      if (stored === 'granted') {
+      if(stored === 'granted'){
         window['ga-disable-' + GA_ID] = false;
-        if (typeof gtag === 'function') {
+        if(typeof gtag === 'function'){
           gtag('consent', 'update', { 'analytics_storage': 'granted' });
         }
         return;
       }
-      if (stored === 'denied') {
+      if(stored === 'denied'){
         clearAnalyticsCookies();
         return;
       }
       showBanner();
     }
 
-    if (document.readyState === 'loading') {
+    if(document.readyState === 'loading'){
       document.addEventListener('DOMContentLoaded', init);
     } else {
       init();

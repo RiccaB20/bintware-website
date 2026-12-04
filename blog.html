@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Blog Bintware · Guide e casi d'uso AI su Google Cloud</title>
-<meta name="description" content="Guide semplici, casi d'uso e note tecniche Bintware sull'AI generativa su Google Cloud: telefono, documenti, processi aziendali e architetture reali.">
+<title>Blog Bintware · Guide semplici e casi d'uso AI su Google Cloud</title>
+<meta name="description" content="Guide semplici, casi d'uso e note tecniche Bintware sull'AI per telefono, documenti e processi aziendali. Scritte senza gergo per capire prima di scegliere.">
 <meta property="og:title" content="Blog · Bintware">
-<meta property="og:description" content="Guide semplici, casi d'uso e note tecniche Bintware sull'AI generativa su Google Cloud: telefono, documenti, processi aziendali e architetture reali.">
+<meta property="og:description" content="Guide semplici, casi d'uso e note tecniche sull'AI per telefono, documenti e processi aziendali.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bintware.com/blog.html">
 <meta property="og:site_name" content="Bintware">
@@ -17,7 +17,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blog · Bintware">
-<meta name="twitter:description" content="Guide semplici, casi d'uso e note tecniche Bintware sull'AI generativa su Google Cloud: telefono, documenti, processi aziendali e architetture reali.">
+<meta name="twitter:description" content="Guide semplici, casi d'uso e note tecniche Bintware sull'AI per aziende.">
 <meta name="twitter:image" content="https://bintware.com/og-image.png">
 
 <link rel="canonical" href="https://bintware.com/blog.html">
@@ -55,11 +55,25 @@
 }
 </script>
 
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/#*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
+
 <!-- Google tag (gtag.js) — Consent Mode v2, default denied per GDPR -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-
   gtag('consent', 'default', {
     'ad_storage': 'denied',
     'ad_user_data': 'denied',
@@ -74,7 +88,6 @@
       gtag('consent', 'update', { 'analytics_storage': 'granted' });
     }
   } catch(e) {}
-
   gtag('js', new Date());
   gtag('config', 'G-8D715JET3M', { 'anonymize_ip': true });
 </script>
@@ -83,151 +96,112 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="top">
+<a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
+
+<nav class="top" aria-label="Principale">
   <div class="inner">
     <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <a href="index.html" class="logo">
-      <img class="brand-logo" src="asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+    <a href="/" class="logo">
+      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" fetchpriority="high">
       <span>Bintware</span>
     </a>
     <div class="links" id="nav-links">
-      <a href="index.html#prodotto">Cosa facciamo</a>
-      <a href="index.html#capacita">Soluzioni</a>
-      <a href="index.html#tecnologia">Tecnologia</a>
-      <a href="index.html#casi">Casi d'uso</a>
-      <a href="index.html#lavoriamo">Come iniziare</a>
-      <a href="index.html#listino">Prezzi</a>
-      <a href="blog.html" style="color:var(--ink)">Blog</a>
-      <a href="index.html#contatti">Contatti</a>
+      <a href="/#casi">Casi d'uso</a>
+      <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+      <a href="/prezzi.html">Prezzi</a>
+      <a href="/blog.html" aria-current="page">Blog</a>
+      <a href="/#contatti">Contatti</a>
     </div>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Valuta il tuo caso</a>
   </div>
 </nav>
 
-<!-- BLOG HERO -->
+<main id="contenuto">
+
 <header class="blog-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="pulse"></span>Blog · Guide, casi d'uso, tecnologia</span>
+    <span class="eyebrow"><span class="pulse"></span>Blog · Guide, casi d'uso, note tecniche</span>
     <h1 class="blog-hero-title">Capire l'AI prima di comprarla.</h1>
-    <p class="blog-hero-lede">Spiegazioni semplici, casi d'uso e note tecniche dal lavoro quotidiano con l'AI generativa su Google Cloud. Per distinguere una demo brillante da un sistema che regge dentro un processo reale.</p>
+    <p class="blog-hero-lede">Spiegazioni semplici, casi d'uso concreti e note dal lavoro quotidiano su telefono, documenti e cloud. Per distinguere una demo brillante da un sistema che regge in azienda.</p>
   </div>
 </header>
 
-<!-- BLOG INDEX -->
 <section class="blog-index">
   <div class="wrap">
     <div class="blog-grid">
 
       <article class="blog-card">
-        <div class="meta">
-          <span class="category">Architettura</span>
-          <span class="date">15 aprile 2026</span>
-        </div>
-        <h3>Come abbiamo costruito un interprete simultaneo tra SIP e Vertex AI.</h3>
-        <p class="desc">Il dietro le quinte tecnico del nostro voice gateway: streaming bidirezionale in tempo reale, gestione delle interruzioni, e perché abbiamo scelto Vertex Live invece di Realtime API di OpenAI.</p>
-        <a href="blog/interprete-sip-vertex-ai.html" class="read">Leggi l'articolo sul gateway SIP ↔ Vertex AI →</a>
+        <div class="meta"><span class="category">Guida</span><span class="date">6 luglio 2026</span></div>
+        <h2>L'economia delle chiamate perse: quanto costa un telefono che squilla a vuoto.</h2>
+        <p class="desc">L'85% di chi non trova risposta non riprova, l'80% riattacca alla segreteria. La regola dei 5 minuti e la formula pratica per calcolare quanto costano le chiamate perse alla tua azienda.</p>
+        <a href="/blog/economia-chiamate-perse.html" class="read">Leggi la guida sulle chiamate perse →</a>
       </article>
 
       <article class="blog-card">
-        <div class="meta">
-          <span class="category">Caso d'uso</span>
-          <span class="date">4 maggio 2026</span>
-        </div>
-        <h3>Voicemail per concessionarie auto: dal punto di ingresso all'IA conversazionale.</h3>
-        <p class="desc">Quante chiamate perde davvero una concessionaria in un mese, quanto valgono in mancato margine, e perché il vero salto non è "comprare l'AI" ma scegliere il livello giusto di automazione — con numeri ed esempio concreto.</p>
-        <a href="blog/voicemail-concessionarie-auto.html" class="read">Leggi il caso voicemail automotive →</a>
+        <div class="meta"><span class="category">Caso d'uso</span><span class="date">6 luglio 2026</span></div>
+        <h2>Hotel e chiamate perse: la segreteria che capisce le lingue dei tuoi ospiti.</h2>
+        <p class="desc">Una chiamata persa in hotel è spesso una prenotazione regalata a un concorrente o a Booking. Segreteria multilingue e assistente vocale per la reception, con numeri e scenari concreti.</p>
+        <a href="/blog/voicemail-hotel-multilingue.html" class="read">Leggi il caso per hotel →</a>
       </article>
 
       <article class="blog-card">
-        <div class="meta">
-          <span class="category">Tecnologia</span>
-          <span class="date">15 maggio 2026</span>
-        </div>
-        <h3>AlloyDB e AI: perché non basta installarli.</h3>
-        <p class="desc">«Vorremmo fare ricerca AI sui nostri documenti.» Perché non si «installa»: la differenza tra installato e funzionante è tutto il lavoro che non si vede. Spiegato senza gergo.</p>
-        <a href="blog/alloydb-ricerca-ai-documenti.html" class="read">Leggi l'articolo su AlloyDB e AI →</a>
-      </article>
-
-      <article class="blog-card">
-        <div class="meta">
-          <span class="category">Tecnologia</span>
-          <span class="date">15 maggio 2026</span>
-        </div>
-        <h3>Cos'è un interprete vocale SIP↔AI (spiegato semplice).</h3>
+        <div class="meta"><span class="category">Spiegato semplice</span><span class="date">15 maggio 2026</span></div>
+        <h2>Cos'è un interprete vocale tra telefono e AI (spiegato semplice).</h2>
         <p class="desc">Cosa c'è dietro un'AI che risponde al telefono e dialoga con te in tempo reale — spiegato a chi non è tecnico, senza tecnicismi.</p>
-        <a href="blog/cos-e-interprete-vocale-sip-ai.html" class="read">Leggi la guida sull'interprete SIP↔AI →</a>
+        <a href="/blog/cos-e-interprete-vocale-sip-ai.html" class="read">Leggi la guida semplice →</a>
       </article>
 
       <article class="blog-card">
-        <div class="meta">
-          <span class="category">Caso d'uso</span>
-          <span class="date">6 luglio 2026</span>
-        </div>
-        <h3>Hotel e chiamate perse: la voicemail che capisce le lingue dei tuoi ospiti.</h3>
-        <p class="desc">Una chiamata persa in hotel è una prenotazione regalata a un concorrente o a Booking. La voicemail multilingue, l'assistente vocale che dialoga nella lingua dell'ospite e fa da interprete al personale — con numeri e scenari concreti.</p>
-        <a href="blog/voicemail-hotel-multilingue.html" class="read">Leggi il caso voicemail per hotel →</a>
+        <div class="meta"><span class="category">Caso d'uso</span><span class="date">4 maggio 2026</span></div>
+        <h2>Segreteria intelligente per concessionarie auto: dal primo passo alla voce live.</h2>
+        <p class="desc">Quante chiamate perde una concessionaria in un mese, quanto valgono in mancato margine e come scegliere tra Segreteria &amp; Trascrizione e Assistente Vocale Live.</p>
+        <a href="/blog/voicemail-concessionarie-auto.html" class="read">Leggi il caso concessionarie →</a>
       </article>
 
       <article class="blog-card">
-        <div class="meta">
-          <span class="category">Guida</span>
-          <span class="date">6 luglio 2026</span>
-        </div>
-        <h3>L'economia delle chiamate perse: quanto costa un telefono che squilla a vuoto.</h3>
-        <p class="desc">L'85% di chi non trova risposta non riprova, l'80% riattacca alla segreteria. I dati sul comportamento di chi chiama, la regola dei 5 minuti e la formula per calcolare quanto costano le chiamate perse alla tua azienda — con le avvertenze oneste sul calcolo.</p>
-        <a href="blog/economia-chiamate-perse.html" class="read">Leggi la guida sulle chiamate perse →</a>
-      </article>
-
-
-      <article class="blog-card">
-        <div class="meta">
-          <span class="category">Approfondimento Clinico</span>
-          <span class="date">Guida Pilastro</span>
-        </div>
-        <h3>Un secondo paio d'orecchie per il medico: visite strutturate e anonimizzazione pre-AI.</h3>
-        <p class="desc">Come strutturare il parlato delle visite mediche e socio-sanitarie in dati clinici ordinati e analisi nel tempo, proteggendo l'identità del paziente con de-identificazione pre-AI conforme a GDPR (Art. 9 e 25) e AI Act europeo.</p>
-        <a href="secondo-paio-orecchie.html" class="read">Leggi l'approfondimento per studi medici e sanità →</a>
+        <div class="meta"><span class="category">Spiegato semplice</span><span class="date">15 maggio 2026</span></div>
+        <h2>Database Cloud e AI: perché non basta installarli.</h2>
+        <p class="desc">«Vorremmo fare ricerca AI sui nostri documenti.» Perché non basta accendere un servizio: la differenza tra installato e funzionante spiegata senza gergo.</p>
+        <a href="/blog/alloydb-ricerca-ai-documenti.html" class="read">Leggi la guida sui documenti AI →</a>
       </article>
 
       <article class="blog-card">
-        <div class="meta">
-          <span class="category">Soluzione Verticale</span>
-          <span class="date">Guida Pilastro</span>
-        </div>
-        <h3>Voicemail intelligente in due livelli per concessionarie, officine e ricambisti.</h3>
-        <p class="desc">Dal Piano A (analisi asincrona delle segreterie) al Piano B (conversazione telefonica realtime dal primo squillo): architettura SIP, confronto operativo ed esempi chiavi in mano su volumi reali.</p>
-        <a href="voicemail-aziendale.html" class="read">Esplora la guida completa sulla voicemail aziendale →</a>
+        <div class="meta"><span class="category">Nota tecnica</span><span class="date">15 aprile 2026</span></div>
+        <h2>Come abbiamo costruito un interprete simultaneo tra SIP e Vertex AI.</h2>
+        <p class="desc">Il dietro le quinte ingegneristico del nostro voice gateway: audio bidirezionale in tempo reale, gestione delle interruzioni e scelta di Google Cloud Vertex Live.</p>
+        <a href="/blog/interprete-sip-vertex-ai.html" class="read">Leggi la nota tecnica →</a>
       </article>
 
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+</main>
+
 <footer class="foot">
   <div class="wrap">
     <div class="inner">
-      <a href="index.html" class="logo">
-        <img class="brand-logo" src="asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+      <a href="/" class="logo">
+        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" loading="lazy" decoding="async">
         <span>Bintware</span>
       </a>
-      <div style="display:flex;gap:24px;flex-wrap:wrap">
-        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci</span>
-        <span>P.IVA IT 07207160487</span>
-        <span>Stack: Google Cloud · Vertex AI</span>
-        <span>Progettato secondo principi GDPR · Dati in UE</span>
-        <span>Fatto in Italia</span>
-        <a href="privacy.html" style="color:var(--ink-mute)">Privacy</a>
+      <div class="foot-links">
+        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci · P.IVA IT 07207160487</span>
+        <span>Dati in UE (Milano) · Fatto in Italia</span>
+        <a href="/prezzi.html">Prezzi</a>
+        <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+        <a href="/easeaccess/supporto.html">App EaseAccess: Supporto</a>
+        <a href="/easeaccess/privacy.html">Privacy App</a>
+        <a href="/privacy.html">Privacy Sito</a>
       </div>
     </div>
   </div>
 </footer>
 
-<script defer src="js/app.js"></script>
+<script defer src="/js/app.js"></script>
 </body>
 </html>

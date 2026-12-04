@@ -52,31 +52,45 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/#*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="top">
+<a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
+
+<nav class="top" aria-label="Principale">
   <div class="inner">
     <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <a href="index.html" class="logo">
-      <img class="brand-logo" src="asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+    <a href="/" class="logo">
+      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" fetchpriority="high">
       <span>Bintware</span>
     </a>
     <div class="links" id="nav-links">
-      <a href="index.html#prodotto">Cosa facciamo</a>
-      <a href="index.html#capacita">Soluzioni</a>
-      <a href="index.html#tecnologia">Tecnologia</a>
-      <a href="index.html#casi">Casi d'uso</a>
-      <a href="index.html#lavoriamo">Come iniziare</a>
-      <a href="index.html#listino">Prezzi</a>
-      <a href="index.html#blog">Blog</a>
-      <a href="index.html#contatti">Contatti</a>
+      <a href="/#casi">Casi d'uso</a>
+      <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+      <a href="/prezzi.html">Prezzi</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/#contatti">Contatti</a>
     </div>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Valuta il tuo caso</a>
   </div>
 </nav>
 
+<main id="contenuto">
 <!-- ARTICLE HERO -->
 <header class="article-hero">
   <div class="wrap">
@@ -183,23 +197,28 @@
 <!-- BACK -->
 <div class="article-footer">
   <div class="wrap">
-    <a href="index.html" class="article-back">← Torna alla home</a>
+    <a href="/" class="article-back">← Torna alla home</a>
   </div>
 </div>
+</main>
+
 
 <!-- FOOTER -->
 <footer class="foot">
   <div class="wrap">
     <div class="inner">
-      <a href="index.html" class="logo">
-        <img class="brand-logo" src="asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+      <a href="/" class="logo">
+        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" loading="lazy" decoding="async">
         <span>Bintware</span>
       </a>
-      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
-        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci</span>
-        <span>P.IVA IT 07207160487</span>
-        <span>Stack: Google Cloud · Vertex AI</span>
-        <a href="privacy.html" style="color:var(--ink-mute)">Privacy</a>
+      <div class="foot-links">
+        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci · P.IVA IT 07207160487</span>
+        <span>Dati in UE (Milano) · Fatto in Italia</span>
+        <a href="/prezzi.html">Prezzi</a>
+        <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+        <a href="/easeaccess/supporto.html">App EaseAccess: Supporto</a>
+        <a href="/easeaccess/privacy.html">Privacy App</a>
+        <a href="/privacy.html">Privacy Sito</a>
       </div>
     </div>
   </div>

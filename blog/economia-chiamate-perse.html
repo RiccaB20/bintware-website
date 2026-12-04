@@ -123,31 +123,45 @@
 
   .article-body h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:32px 0 14px;color:var(--ink);letter-spacing:-0.01em}
 </style>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/#*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="top">
+<a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
+
+<nav class="top" aria-label="Principale">
   <div class="inner">
     <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <a href="../index.html" class="logo">
-      <img class="brand-logo" src="../asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+    <a href="/" class="logo">
+      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" fetchpriority="high">
       <span>Bintware</span>
     </a>
     <div class="links" id="nav-links">
-      <a href="../index.html#prodotto">Cosa facciamo</a>
-      <a href="../index.html#capacita">Soluzioni</a>
-      <a href="../index.html#tecnologia">Tecnologia</a>
-      <a href="../index.html#casi">Casi d'uso</a>
-      <a href="../index.html#lavoriamo">Come iniziare</a>
-      <a href="../index.html#listino">Prezzi</a>
-      <a href="../blog.html" style="color:var(--ink)">Blog</a>
-      <a href="../index.html#contatti">Contatti</a>
+      <a href="/#casi">Casi d'uso</a>
+      <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+      <a href="/prezzi.html">Prezzi</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/#contatti">Contatti</a>
     </div>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Valuta il tuo caso</a>
   </div>
 </nav>
 
+<main id="contenuto">
 <!-- ARTICLE HERO -->
 <header class="article-hero">
   <div class="wrap">
@@ -255,11 +269,11 @@
 
     <p>Saremmo poco credibili se chiudessimo qui. Gli stessi analisti che misurano la crescita del settore stimano che <strong>oltre il 40% dei progetti di AI "agentica" verrà abbandonato entro il 2027</strong> — per costi imprevisti, integrazioni sottovalutate, aspettative gonfiate. La tecnologia funziona; a fallire sono i progetti impostati male: l'AI comprata come gadget, scollegata dai sistemi aziendali, lanciata su tutto il centralino dal primo giorno.</p>
 
-    <p>Il modo sensato di partire è l'opposto, ed è il modo in cui lavoriamo: <strong>si parte da una porta sola</strong>. Prima si guardano i registri delle chiamate per capire dove si perde davvero (fuori orario? picchi? un reparto specifico?), poi si automatizza solo quel punto — ad esempio le chiamate serali che oggi finiscono nel nulla — con regole chiare su quando l'AI passa la mano a una persona. Solo quando i numeri di quel primo pezzo funzionano, si allarga. È il percorso che descriviamo nella pagina <a href="../index.html#lavoriamo">come iniziare</a>, ed è il motivo per cui la nostra <a href="../voicemail-aziendale.html">voicemail intelligente</a> esiste in due livelli: si può entrare dal gradino basso e salire quando i dati lo giustificano.</p>
+    <p>Il modo sensato di partire è l'opposto, ed è il modo in cui lavoriamo: <strong>si parte da una porta sola</strong>. Prima si guardano i registri delle chiamate per capire dove si perde davvero (fuori orario? picchi? un reparto specifico?), poi si automatizza solo quel punto — ad esempio le chiamate serali che oggi finiscono nel nulla — con regole chiare su quando l'AI passa la mano a una persona. Solo quando i numeri di quel primo pezzo funzionano, si allarga. È il percorso che descriviamo nella sezione <a href="/#lavoriamo">come lavoriamo</a>, ed è il motivo per cui la nostra <a href="/voicemail-aziendale.html">segreteria intelligente</a> esiste in due modalità: si può entrare dal gradino basso e salire quando i dati lo giustificano.</p>
 
     <h2>Da dove cominciare, concretamente</h2>
 
-    <p>Non da un preventivo: da una misurazione. Per una settimana, tieni il conto di tre numeri — quante chiamate arrivano, quante non ricevono risposta, in che fasce orarie. Con quelli, la formula qui sopra ti dice quanto vale il problema. Se vuoi, i tuoi numeri li guardiamo insieme: la discovery call è 30 minuti, gratuita, e serve proprio a questo — capire se il caso ha senso, o dirti onestamente che non ce l'ha. Risponde un founder, non un commerciale.</p>
+    <p>Non da un preventivo: da una misurazione. Per una settimana, tieni il conto di tre numeri — quante chiamate arrivano, quante non ricevono risposta, in che fasce orarie. Con quelli, la formula qui sopra ti dice quanto vale il problema. Se vuoi, i tuoi numeri li guardiamo insieme: la valutazione è di 30 minuti, gratuita, e serve proprio a questo — capire se il caso ha senso, o dirti onestamente che non ce l'ha. Nella valutazione tecnica parli direttamente con chi progetta il sistema.</p>
 
   </div>
 </article>
@@ -267,24 +281,29 @@
 <!-- ARTICLE FOOTER -->
 <div class="article-footer">
   <div class="wrap">
-    <a href="../blog.html" class="article-back">← Torna al blog</a>
+    <a href="/blog.html" class="article-back">← Torna al blog</a>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="article-back" style="color:var(--ink-dim)">Prenota una valutazione gratuita →</a>
   </div>
 </div>
+</main>
+
 
 <!-- FOOTER -->
 <footer class="foot">
   <div class="wrap">
     <div class="inner">
-      <a href="../index.html" class="logo">
-        <img class="brand-logo" src="../asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+      <a href="/" class="logo">
+        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" loading="lazy" decoding="async">
         <span>Bintware</span>
       </a>
-      <div style="display:flex;gap:24px;flex-wrap:wrap">
-        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci</span>
-        <span>P.IVA IT 07207160487</span>
-        <span>Stack: Google Cloud · Vertex AI</span>
-        <a href="../privacy.html" style="color:var(--ink-mute)">Privacy</a>
+      <div class="foot-links">
+        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci · P.IVA IT 07207160487</span>
+        <span>Dati in UE (Milano) · Fatto in Italia</span>
+        <a href="/prezzi.html">Prezzi</a>
+        <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+        <a href="/easeaccess/supporto.html">App EaseAccess: Supporto</a>
+        <a href="/easeaccess/privacy.html">Privacy App</a>
+        <a href="/privacy.html">Privacy Sito</a>
       </div>
     </div>
   </div>

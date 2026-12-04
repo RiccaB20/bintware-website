@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tecnologia, Architettura Google Cloud, GDPR e AI Act · Bintware</title>
+<meta name="description" content="Scheda tecnica e normativa Bintware per IT manager e DPO: architettura SIP ↔ Google Cloud (Milano UE), filtro acustico, sicurezza, anonimizzazione pre-AI, GDPR e EU AI Act.">
+
+<meta property="og:title" content="Tecnologia, Architettura Google Cloud, GDPR e AI Act · Bintware">
+<meta property="og:description" content="Scheda tecnica condivisibile con il tuo referente IT o consulente privacy: Google Cloud Milano (europe-west8), Zero Training, SIP/VoIP, API REST, GDPR e AI Act.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bintware.com/tecnologia-e-sicurezza.html">
+<meta property="og:site_name" content="Bintware">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://bintware.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tecnologia, Architettura Google Cloud, GDPR e AI Act · Bintware">
+<meta name="twitter:description" content="Scheda tecnica per IT e DPO: architettura vocale SIP ↔ Google Cloud Milano, sicurezza, GDPR e EU AI Act.">
+<meta name="twitter:image" content="https://bintware.com/og-image.png">
+
+<link rel="canonical" href="https://bintware.com/tecnologia-e-sicurezza.html">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<meta name="theme-color" content="#272a3a">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://bintware.com/tecnologia-e-sicurezza.html#webpage",
+      "url": "https://bintware.com/tecnologia-e-sicurezza.html",
+      "name": "Tecnologia, Architettura Google Cloud, GDPR e AI Act · Bintware",
+      "description": "Scheda tecnica e di conformità per IT manager e DPO sull'architettura Bintware su Google Cloud Milano (europe-west8).",
+      "inLanguage": "it-IT",
+      "isPartOf": { "@id": "https://bintware.com/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bintware.com/tecnologia-e-sicurezza.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Bintware", "item": "https://bintware.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Tecnologia & Privacy", "item": "https://bintware.com/tecnologia-e-sicurezza.html" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://bintware.com/tecnologia-e-sicurezza.html#article",
+      "headline": "Architettura Bintware su Google Cloud Milano: voce SIP, ricerca ibrida, GDPR e EU AI Act",
+      "author": { "@id": "https://bintware.com/#organization" },
+      "publisher": { "@id": "https://bintware.com/#organization" },
+      "inLanguage": "it-IT",
+      "about": [
+        "Google Cloud Vertex AI europe-west8",
+        "Voice Gateway SIP VoIP",
+        "GDPR Art. 9, 24, 25",
+        "EU AI Act Reg. UE 2024/1689"
+      ]
+    }
+  ]
+}
+</script>
+
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/#*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
+
+<!-- Google tag (gtag.js) — Consent Mode v2, default denied per GDPR -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'ads_data_redaction': true,
+    'url_passthrough': false,
+    'wait_for_update': 500
+  });
+  try {
+    if (localStorage.getItem('bw_consent') === 'granted') {
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    }
+  } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-8D715JET3M', { 'anonymize_ip': true });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8D715JET3M"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
+
+<nav class="top" aria-label="Principale">
+  <div class="inner">
+    <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <a href="/" class="logo">
+      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" fetchpriority="high">
+      <span>Bintware</span>
+    </a>
+    <div class="links" id="nav-links">
+      <a href="/#casi">Casi d'uso</a>
+      <a href="/tecnologia-e-sicurezza.html" aria-current="page">Tecnologia &amp; Privacy</a>
+      <a href="/prezzi.html">Prezzi</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/#contatti">Contatti</a>
+    </div>
+    <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Valuta il tuo caso</a>
+  </div>
+</nav>
+
+<main id="contenuto">
+
+<header class="pillar-hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="pulse"></span>Scheda tecnica &amp; normativa · Per il tuo IT e il tuo DPO</span>
+    <h1>Solida dentro, chiara fuori. Su Google Cloud a Milano.</h1>
+    <p class="lede">
+      Qui trovi tutto quello che serve al tuo responsabile IT o al tuo consulente privacy: come ci colleghiamo al centralino senza sostituirlo, dove risiedono i dati, come evitiamo errori sui numeri dei gestionali e come inquadriamo GDPR e AI Act europeo.
+    </p>
+
+    <div class="share-kit">
+      <div class="share-kit-text">
+        <strong>Stai valutando Bintware con il tuo tecnico o il tuo DPO?</strong> Puoi girargli direttamente questo indirizzo oppure salvare questa pagina in PDF.
+      </div>
+      <div class="share-kit-actions">
+        <span id="sheet-url" class="visually-hidden">https://bintware.com/tecnologia-e-sicurezza.html</span>
+        <span class="copy-wrap">
+          <button type="button" class="btn primary copy-btn" command="--copy" commandfor="sheet-url">Copia link scheda</button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+        <button type="button" class="btn" data-print-sheet>Stampa / Salva PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="pillar-section" id="gateway">
+  <div class="wrap">
+    <h2>Come colleghiamo telefono e AI senza cambiare centralino</h2>
+
+    <div class="arch-explainer">
+      <div class="aex-head">
+        <span class="aex-tag">Interprete simultaneo · SIP ↔ Google Cloud</span>
+        <h3 class="aex-title">Bintware AI Gateway: il ponte in tempo reale tra rete telefonica e Google Cloud.</h3>
+      </div>
+      <div class="aex-product-row">
+        <img src="/asset/img/logo-ai-gateway.webp" alt="Logo AI Gateway Bintware" width="64" height="64" loading="lazy" decoding="async">
+        <div>
+          <div class="aex-product-name">AI Gateway Bintware</div>
+          <div class="aex-product-desc">Collega in tempo reale il tuo centralino telefonico (SIP / VoIP) ai modelli Google Cloud Vertex AI a Milano, gestendo voce live, filtro del rumore, verifica delle regole aziendali e accesso da Web, Desktop Windows e App Mobile (Android e iOS).</div>
+        </div>
+      </div>
+      <div class="aex-grid">
+        <p class="aex-intro">Quando un cliente chiama — spesso da un cantiere, da un'officina o in auto — da una parte c'è la rete telefonica tradizionale e dall'altra l'intelligenza artificiale. Il gateway traduce lo streaming audio nei due sensi in tempo reale e applica le regole della tua azienda senza costringerti a cambiare operatore né centralino.</p>
+        <figure class="aex-illustration">
+          <div class="live-visual-stage">
+            <img src="/asset/img/diagramma-sip-vertex.webp" alt="Diagramma del flusso bidirezionale tra telefono e Google Cloud AI: voce telefonica in entrata convertita e filtrata in tempo reale verso Google Cloud a Milano; risposta vocale riconvertita istantaneamente verso la cornetta con il gateway Bintware al centro." width="1165" height="382" loading="lazy" decoding="async">
+            <svg class="sip-live-overlay" viewBox="0 0 1165 382" aria-hidden="true">
+              <circle class="gw-pulse-ring" cx="588" cy="191" r="64" fill="none" stroke="oklch(0.78 0.16 55)" stroke-width="2.5"/>
+              <g style="color: oklch(0.78 0.16 55)">
+                <circle class="sip-pkt sip-pkt-r1" cx="225" cy="152" r="6" fill="currentColor"/>
+                <circle class="sip-pkt sip-pkt-r2" cx="225" cy="152" r="6" fill="currentColor"/>
+                <circle class="sip-pkt sip-pkt-r1" cx="680" cy="152" r="6" fill="currentColor"/>
+                <circle class="sip-pkt sip-pkt-r2" cx="680" cy="152" r="6" fill="currentColor"/>
+              </g>
+              <g style="color: oklch(0.72 0.12 240)">
+                <circle class="sip-pkt sip-pkt-l1" cx="910" cy="231" r="6" fill="currentColor"/>
+                <circle class="sip-pkt sip-pkt-l2" cx="910" cy="231" r="6" fill="currentColor"/>
+                <circle class="sip-pkt sip-pkt-l1" cx="465" cy="231" r="6" fill="currentColor"/>
+                <circle class="sip-pkt sip-pkt-l2" cx="465" cy="231" r="6" fill="currentColor"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Flusso audio bidirezionale tra centralino SIP e Google Cloud (regione europe-west8, Milano) · Bintware AI Gateway</figcaption>
+        </figure>
+        <div class="aex-flows">
+          <div class="aex-flow">
+            <div class="aex-flow-label">Filtro Acustico &amp; Interruzioni (Barge-in)</div>
+            <p>Un motore acustico dedicato ripulisce l'audio prima che raggiunga il modello AI. Distingue un rumore breve (&lt;500 ms) o un semplice <em>«sì, ok»</em> da una vera domanda: se chi chiama interrompe, l'assistente si ferma subito; se era solo un rumore, riprende dal punto esatto.</p>
+          </div>
+          <div class="aex-flow">
+            <div class="aex-flow-label">Regole fisse sui dati dei gestionali</div>
+            <p>Invece di lasciare l'AI libera di improvvisare interrogazioni sui tuoi database, definiamo procedure fisse e verificate: prezzi, disponibilità, sconti e stati d'ordine vengono letti direttamente dal gestionale, evitando che il modello li inventi a memoria.</p>
+          </div>
+        </div>
+        <p class="aex-foot">L'elaborazione AI e l'archiviazione dei dati operano sulla regione europea di <em>Google Cloud Milano (europe-west8)</em>. Compatibilità verificata con centralini <strong>3CX, Wildix, NFON, FreePBX, Cisco, Avaya, Fastweb Business e TIM Business</strong> via SIP trunk standard.</p>
+      </div>
+    </div>
+
+    <h3>Architettura in 4 strati</h3>
+    <div class="arch">
+      <div class="stack-layer col-12">
+        <div class="layer-title">
+          <span class="t">Canali &amp; Interfacce</span>
+          <span class="mono">01 · Ingresso</span>
+        </div>
+        <div class="items">
+          <span class="chip"><span class="swatch" style="background:var(--accent)"></span>Telefonia SIP / VoIP / PBX</span>
+          <span class="chip"><span class="swatch" style="background:var(--ok)"></span>WhatsApp Business API</span>
+          <span class="chip"><span class="swatch" style="background:var(--cool)"></span>SMS gateway</span>
+          <span class="chip"><span class="swatch" style="background:oklch(0.75 0.14 320)"></span>Email (SMTP/IMAP)</span>
+          <span class="chip"><span class="swatch" style="background:var(--ink-dim)"></span>Web · Desktop Windows · App Android &amp; iOS</span>
+        </div>
+      </div>
+
+      <div class="box accent col-4">
+        <div class="label">02 · Intelligenza Vocale</div>
+        <div class="name">Dialogo Real-Time</div>
+        <div class="sub">Risposta vocale attorno ai 900 ms su Google Cloud Vertex AI, con intermezzi naturali mentre il sistema consulta calendari o schede.</div>
+        <div class="tags"><span class="tag">Vertex AI</span><span class="tag">Audio RT</span><span class="tag">Regole Business</span></div>
+      </div>
+      <div class="box col-4">
+        <div class="label">03 · Audio Reale</div>
+        <div class="name">Filtro Rumore &amp; Turni</div>
+        <div class="sub">Pipeline acustica tarata per ambienti rumorosi (officina, cantiere, auto): gestisce interruzioni e pause naturali senza tagliare chi parla.</div>
+        <div class="tags"><span class="tag">Anti-rumore</span><span class="tag">Barge-in</span><span class="tag">&lt;500 ms</span></div>
+      </div>
+      <div class="box col-4">
+        <div class="label">04 · Infrastruttura</div>
+        <div class="name">Condivisa o GCP Dedicato</div>
+        <div class="sub">Base condivisa gestita a Milano (190 €/mese, dati isolati per azienda) oppure progetto Google Cloud interamente dedicato al cliente su preventivo.</div>
+        <div class="tags"><span class="tag">europe-west8</span><span class="tag">Isolamento</span><span class="tag">Scalabile</span></div>
+      </div>
+
+      <div class="box col-4">
+        <div class="label">05 · Dati Strutturati</div>
+        <div class="name">Database Relazionale ACID</div>
+        <div class="sub">Salvataggio transazionale su PostgreSQL / AlloyDB con schemi JSON verificati per mantenere storico pulito ed esportabile.</div>
+        <div class="tags"><span class="tag">SQL ACID</span><span class="tag">JSON Schema</span><span class="tag">Export aperto</span></div>
+      </div>
+      <div class="box col-4">
+        <div class="label">06 · Ricerca Documenti</div>
+        <div class="name">Motore di Ricerca Ibrido</div>
+        <div class="sub">Combina ricerca per significato (vettoriale) e ricerca esatta su codici articolo, targhe e clausole, citando sempre documento e pagina.</div>
+        <div class="tags"><span class="tag">Concetto + Codice</span><span class="tag">AlloyDB</span><span class="tag">Fonti citate</span></div>
+      </div>
+      <div class="box col-4">
+        <div class="label">07 · Integrazione</div>
+        <div class="name">Architettura Ponte (API)</div>
+        <div class="sub">Connettore REST e Webhook non invasivo per collegare CRM, ERP, agende e centralini che usi già, senza sostituirli.</div>
+        <div class="tags"><span class="tag">REST API</span><span class="tag">Webhook</span><span class="tag">SIP Trunk</span></div>
+      </div>
+
+      <div class="stack-layer hot col-12">
+        <div class="layer-title">
+          <span class="t">Sicurezza, Residenza Dati &amp; Governance</span>
+          <span class="mono">08 · Fondamenta</span>
+        </div>
+        <div class="items">
+          <span class="chip"><span class="swatch" style="background:var(--accent)"></span>Google Cloud Milano (europe-west8)</span>
+          <span class="chip"><span class="swatch" style="background:var(--accent)"></span>Autenticazione JWT + 2FA (TOTP)</span>
+          <span class="chip"><span class="swatch" style="background:var(--accent)"></span>Permessi per ruolo e sede/commessa</span>
+          <span class="chip"><span class="swatch" style="background:var(--accent)"></span>Protezione perimetrale WAF</span>
+          <span class="chip"><span class="swatch" style="background:var(--accent)"></span>Isolamento dati per azienda</span>
+          <span class="chip"><span class="swatch" style="background:var(--accent)"></span>Zero Training contrattuale</span>
+          <span class="chip"><span class="swatch" style="background:var(--accent)"></span>GDPR &amp; EU AI Act Ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pillar-section" id="piattaforma">
+  <div class="wrap">
+    <h2>Come usi il sistema: App pronta oppure dentro il tuo gestionale</h2>
+    <p>Puoi consultare trascrizioni, ticket e documenti dalla nostra interfaccia (Web, Desktop Windows, App Android e iOS) oppure ricevere tutto direttamente dentro il CRM o gestionale che il tuo team usa già.</p>
+
+    <div class="mode-grid">
+      <div class="mode-card featured">
+        <span class="mode-tag">Opzione A · Pronta all'uso</span>
+        <h3>Pannello Web, App Desktop Windows e Mobile (Android &amp; iOS)</h3>
+        <p>Un centro di controllo unico che adatta il proprio vocabolario al tuo settore (es. <em>Paziente/Medico</em>, <em>Cliente/Veicolo</em>, <em>Assistito/Educatore</em>, <em>Cantiere/Commessa</em>). Disponibile anche personalizzata con il tuo logo e i tuoi colori aziendali.</p>
+      </div>
+      <div class="mode-card">
+        <span class="mode-tag">Opzione B · Dentro i tuoi software</span>
+        <h3>Integrazione API REST &amp; Webhook</h3>
+        <p>Se i tuoi colleghi lavorano tutto il giorno dentro un gestionale, un CRM o una cartella clinica proprietaria, non li costringiamo ad aprire un altro programma: trascrizioni, schede JSON, ticket e ricerca si integrano direttamente lì.</p>
+      </div>
+    </div>
+
+    <h3>I moduli operativi, raggruppati per area</h3>
+    <p>Non devi attivare tutto insieme: parti da ciò che ti serve oggi e aggiungi solo i moduli utili man mano che il progetto cresce.</p>
+
+    <div class="disclosure-list">
+      <details class="disclosure">
+        <summary>1. Voce, Segreterie e Trascrizioni (3 moduli)</summary>
+        <div class="disclosure-body">
+          <ul>
+            <li><strong>Trascrizioni, Audio &amp; Report AI:</strong> ascolto sincronizzato col testo, sintesi immediata, urgenza rilevata ed estrazione dei campi concordati.</li>
+            <li><strong>Monitor Segreterie (Voicemail):</strong> analisi automatica dei messaggi vocali e stato di richiamo sincronizzato col centralino, per sapere chi è già stato ricontattato.</li>
+            <li><strong>Analisi Multi-Chiamata:</strong> interrogazione trasversale di decine o centinaia di telefonate per individuare richieste ricorrenti e colli di bottiglia.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="disclosure">
+        <summary>2. Documenti, Cataloghi e Ricerca Ibrida (2 moduli)</summary>
+        <div class="disclosure-body">
+          <ul>
+            <li><strong>Chat su Documenti e Cataloghi:</strong> dialogo diretto con manuali tecnici, contratti, normative e listini prezzi, con citazione puntuale di documento, pagina e sezione.</li>
+            <li><strong>Importazione Documentale e Lettura Visiva:</strong> acquisizione di PDF, scansioni, tabelle e schemi tecnici per alimentare la base di conoscenza privata della tua azienda.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="disclosure">
+        <summary>3. Operatività, Prenotazioni, Contatti e Governance (5 moduli)</summary>
+        <div class="disclosure-body">
+          <ul>
+            <li><strong>Gestione Ticket Operativi:</strong> trasformazione automatica delle richieste telefoniche in attività assegnate per reparto, priorità e stato.</li>
+            <li><strong>Hub Prenotazioni multi-sede e multi-risorsa:</strong> incrocio tra disponibilità, competenze richieste e durata dell'intervento.</li>
+            <li><strong>Chiamate in uscita pianificate (Outbound):</strong> conferme appuntamenti, promemoria scadenze o richiami stagionali.</li>
+            <li><strong>Raccolta e prequalifica contatti commerciali:</strong> scheda strutturata delle richieste in ingresso inviata subito al referente vendite.</li>
+            <li><strong>Permessi gerarchici, 2FA e Branding:</strong> accesso protetto da JWT + 2FA (TOTP), visibilità separata per ruolo/sede, audit log GDPR e personalizzazione grafica.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="pillar-section" id="privacy-gdpr">
+  <div class="wrap">
+    <h2>Privacy, GDPR e AI Act europeo</h2>
+    <p>Tre principi concreti alla base di ogni impianto — più i riferimenti normativi puntuali qui sotto per il tuo DPO o ufficio legale.</p>
+
+    <div class="obstacle-grid">
+      <div class="obstacle-card">
+        <span class="ob-num">Garanzia 01 · Dati sanitari e sensibili</span>
+        <h3>Anonimizzazione prima dell'invio all'AI</h3>
+        <p>Nei flussi clinici, sanitari o socio-assistenziali una pipeline dedicata oscura nomi, cognomi, codici fiscali e recapiti sostituendoli con segnaposto neutri <em>prima</em> dell'elaborazione AI, separando l'identità della persona dal testo lavorato.</p>
+      </div>
+      <div class="obstacle-card">
+        <span class="ob-num">Garanzia 02 · Proprietà e riservatezza</span>
+        <h3>Zero addestramento e dati a Milano</h3>
+        <p>Operiamo esclusivamente su <strong>Google Cloud Vertex AI a Milano (<code>europe-west8</code>)</strong> con contratto enterprise: nessun documento, telefonata o dato aziendale viene mai usato per addestrare i modelli. Sulle app mobili nessun database resta in chiaro sul telefono (credenziali nel Keychain hardware cifrato).</p>
+      </div>
+      <div class="obstacle-card">
+        <span class="ob-num">Garanzia 03 · Supervisione umana</span>
+        <h3>Supporto preparatorio, mai decisioni automatiche</h3>
+        <p>Il sistema trascrive, riassume e prepara bozze, ma le decisioni restano sempre alle persone. Al telefono si presenta in modo trasparente come assistente automatico e non viene usato per monitorare o valutare i lavoratori.</p>
+      </div>
+    </div>
+
+    <div class="disclosure-list">
+      <details class="disclosure">
+        <summary>Riferimenti normativi per DPO e Ufficio Legale (GDPR &amp; Reg. UE 2024/1689)</summary>
+        <div class="disclosure-body">
+          <p><strong>Titolarietà e minimizzazione (Art. 9, 24 e 25 GDPR):</strong> l'azienda cliente resta pienamente Titolare del trattamento (Art. 24 GDPR); Bintware fornisce modello DPA (Data Processing Agreement) standard e implementa Privacy-by-Design (Art. 25) con de-identificazione pre-AI per le categorie particolari di dati (Art. 9).</p>
+          <p><strong>Inquadramento EU AI Act (Reg. UE 2024/1689):</strong> i sistemi Bintware sono progettati come strumenti di supporto preparatorio e documentale sotto supervisione umana (<em>Human-in-the-Loop</em>, Art. 6(3)), con trasparenza vocale verso chi chiama (Art. 50) e chiara ripartizione dei ruoli tra integratore e Deployer (Art. 25). Non emettono diagnosi, non costituiscono dispositivi medici e non svolgono sorveglianza sulle prestazioni dei dipendenti.</p>
+          <p><strong>Proprietà dei dati e portabilità:</strong> i dati, le trascrizioni e gli archivi strutturati restano sempre di proprietà del cliente e sono esportabili in formati aperti. Nei progetti sviluppati su misura su <strong>Google Cloud Dedicato</strong>, anche architettura, codice di integrazione e documentazione vengono consegnati al cliente.</p>
+        </div>
+      </details>
+
+      <details class="disclosure">
+        <summary>Requisiti tecnici per il referente IT (centralino, rete, app)</summary>
+        <div class="disclosure-body">
+          <ul>
+            <li><strong>Telefonia:</strong> collegamento via SIP trunk standard (3CX, Wildix, NFON, FreePBX, Cisco, Avaya, Fastweb Business, TIM Business); nessuna sostituzione hardware richiesta.</li>
+            <li><strong>Sicurezza accessi:</strong> autenticazione JWT + 2FA (TOTP), protezione perimetrale WAF, TLS cifrato in transito, permessi a doppio livello (ruolo gerarchico + sede/commessa).</li>
+            <li><strong>Client supportati:</strong> browser Web moderno, app Desktop nativa <strong>Windows</strong>, app Mobile <strong>Android e iOS</strong> (documentazione app aziendale su <a href="/easeaccess/supporto.html" style="color:var(--accent);text-decoration:underline">EaseAccess Supporto</a>).</li>
+            <li><strong>Nota sul perimetro UE:</strong> l'elaborazione AI e l'archiviazione dei dati avvengono nella regione Google Cloud di Milano (<code>europe-west8</code>). Eventuali canali esterni attivati dal cliente (es. WhatsApp Business, SMS o email verso provider esterni) seguono le policy di instradamento dei rispettivi operatori.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="pillar-cta">
+  <div class="wrap">
+    <h2>Vuoi fare una verifica tecnica con noi?</h2>
+    <p>Nella valutazione gratuita di 30 minuti puoi collegare anche il tuo referente IT: guardiamo insieme centralino, gestionali, requisiti di sicurezza e tempi di avvio.</p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Prenota la valutazione tecnica (30 min)</a>
+      <a href="/prezzi.html" class="btn">Vedi i prezzi trasparenti →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="inner">
+      <a href="/" class="logo">
+        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" loading="lazy" decoding="async">
+        <span>Bintware</span>
+      </a>
+      <div class="foot-links">
+        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci · P.IVA IT 07207160487</span>
+        <span>Dati in UE (Milano) · Fatto in Italia</span>
+        <a href="/prezzi.html">Prezzi</a>
+        <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+        <a href="/easeaccess/supporto.html">App EaseAccess: Supporto</a>
+        <a href="/easeaccess/privacy.html">Privacy App</a>
+        <a href="/privacy.html">Privacy Sito</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="/js/app.js"></script>
+</body>
+</html>

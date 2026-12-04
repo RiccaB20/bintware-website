@@ -1,6 +1,8 @@
 # Campagna 1 — Voicemail aziendale su Google Ads
 
-Prima campagna a pagamento di Bintware. Scritta per chi non ha esperienza di Google Ads: ogni termine tecnico è spiegato la prima volta che compare.
+> **Stato: NON ATTIVATA** — Appunto archiviato per eventuale uso futuro. Al momento non è prevista alcuna campagna Google Ads a pagamento per scelta di budget; l'acquisizione resta organica e diretta.
+
+Prima campagna a pagamento pianificata (non attiva) di Bintware. Scritta per chi non ha esperienza di Google Ads: ogni termine tecnico è spiegato la prima volta che compare.
 
 ## Decisioni prese (2026-07-06)
 
@@ -64,15 +66,16 @@ Google Ads chiede più *titoli* (max 30 caratteri) e *descrizioni* (max 90) e li
 2. `Mai Più Chiamate Perse`
 3. `Ogni Chiamata, un Report`
 4. `Risponde, Capisce, Riassume`
-5. `Setup Trasparente: €1.500`
-6. `Dati in UE · GDPR`
-7. `Studio Italiano, No Call Center`
+5. `Avvio Chiaro da €200 a €600`
+6. `Zero Costi per Dipendente`
+7. `Dati a Milano · GDPR`
+8. `Studio Italiano, No Call Center`
 
 **Descrizioni:**
-1. `La voicemail intelligente risponde, trascrive e ti manda un report. Prenota una call.`
-2. `Chi chiama fuori orario non si perde: trascrizione, categoria, priorità di richiamo.`
-3. `Su Google Cloud, dati in datacenter di Milano. Prezzi pubblici, preventivo sul caso reale.`
-4. `Pensata per concessionarie, officine e PMI che vivono di telefonate. Demo su caso reale.`
+1. `Segreteria & Trascrizione (~215 €/mese) o Assistente Vocale Live. Prenota 30 min gratis.`
+2. `Chi chiama fuori orario non si perde: trascrizione, priorità di richiamo e dati a Milano.`
+3. `Su Google Cloud a Milano: 190 €/mese + consumo Flat o credito prepagato. Prezzi pubblici.`
+4. `Pensata per concessionarie, officine e PMI che vivono di telefonate. Valutazione gratuita.`
 
 **URL finale**: `https://bintware.com/voicemail-aziendale.html` (mai la home: chi clicca deve atterrare esattamente su ciò che ha cercato).
 
@@ -93,7 +96,7 @@ Google Ads chiede più *titoli* (max 30 caratteri) e *descrizioni* (max 90) e li
 Con €300/mese in questa nicchia (click stimato €1–3):
 - ~100–200 click/mese sulla landing
 - 2–5% prenota una call → **2–6 call/mese** nello scenario buono
-- Un solo cliente chiuso (€1.500 + canone) ripaga 5+ mesi di campagna
+- Un solo cliente chiuso (avvio ~200–600 € + canone mensile da ~215–440 €/mese) ripaga diversi mesi di campagna
 
 **Criteri decisi prima di partire (non negoziabili a posteriori):**
 - **Dopo 2 settimane**: se il costo per click supera €4 → rivedere parole chiave, non alzare il budget.

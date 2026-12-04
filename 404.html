@@ -4,16 +4,30 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Pagina non trovata (404) · Bintware</title>
-<meta name="description" content="La pagina che stai cercando non esiste o è stata spostata. Torna alla home di Bintware o esplora le soluzioni AI su Google Cloud.">
+<meta name="description" content="La pagina che stai cercando non esiste o è stata spostata. Torna alla home di Bintware o consulta prezzi, tecnologia e casi d'uso.">
 <meta name="robots" content="noindex,follow">
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <meta name="theme-color" content="#272a3a">
+
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/#*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 
 <!-- Google tag (gtag.js) — Consent Mode v2, default denied per GDPR -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-
   gtag('consent', 'default', {
     'ad_storage': 'denied',
     'ad_user_data': 'denied',
@@ -28,7 +42,6 @@
       gtag('consent', 'update', { 'analytics_storage': 'granted' });
     }
   } catch(e) {}
-
   gtag('js', new Date());
   gtag('config', 'G-8D715JET3M', { 'anonymize_ip': true });
 </script>
@@ -41,36 +54,36 @@
 </head>
 <body>
 
-<nav class="top">
+<a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
+
+<nav class="top" aria-label="Principale">
   <div class="inner">
     <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <a href="/index.html" class="logo">
-      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+    <a href="/" class="logo">
+      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" fetchpriority="high">
       <span>Bintware</span>
     </a>
     <div class="links" id="nav-links">
-      <a href="/index.html#prodotto">Cosa facciamo</a>
-      <a href="/index.html#capacita">Soluzioni</a>
-      <a href="/index.html#tecnologia">Tecnologia</a>
-      <a href="/index.html#casi">Casi d'uso</a>
-      <a href="/index.html#lavoriamo">Come iniziare</a>
-      <a href="/index.html#listino">Prezzi</a>
+      <a href="/#casi">Casi d'uso</a>
+      <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+      <a href="/prezzi.html">Prezzi</a>
       <a href="/blog.html">Blog</a>
-      <a href="/index.html#contatti">Contatti</a>
+      <a href="/#contatti">Contatti</a>
     </div>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Valuta il tuo caso</a>
   </div>
 </nav>
 
-<main style="min-height:calc(100vh - 180px);display:flex;align-items:center;padding:140px 0 80px">
-  <div class="wrap" style="max-width:760px">
+<main id="contenuto" style="min-height:calc(100vh - 11rem);display:flex;align-items:center;padding:9rem 0 5rem">
+  <div class="wrap" style="max-width:48rem">
     <span class="eyebrow"><span class="pulse"></span>Errore 404 · Pagina non trovata</span>
-    <h1 class="display" style="font-size:clamp(38px,5.5vw,64px);margin:0 0 22px">Questa linea non risponde. Ma il resto del sito sì.</h1>
-    <p style="font-size:18px;line-height:1.65;color:var(--ink-dim);margin:0 0 36px">L'indirizzo che hai aperto non esiste o è stato spostato. Puoi tornare alla pagina principale, esplorare le nostre soluzioni verticali o prenotare direttamente una valutazione del tuo caso.</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a href="/index.html" class="btn primary"><span class="dot"></span>Torna alla Home</a>
-      <a href="/voicemail-aziendale.html" class="btn">Voicemail intelligente</a>
-      <a href="/secondo-paio-orecchie.html" class="btn">Secondo paio di orecchie</a>
+    <h1 class="display" style="font-size:clamp(2.25rem, 1.4rem + 3vw, 4rem);margin:1.25rem 0 1.25rem">Questa linea non risponde. Ma il resto del sito sì.</h1>
+    <p style="font-size:1.125rem;line-height:1.65;color:var(--ink-dim);margin:0 0 2rem">L'indirizzo che hai aperto non esiste o è stato spostato. Puoi tornare alla home, consultare prezzi e scheda tecnica o leggere il blog.</p>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+      <a href="/" class="btn primary"><span class="dot"></span>Torna alla Home</a>
+      <a href="/prezzi.html" class="btn">Prezzi</a>
+      <a href="/tecnologia-e-sicurezza.html" class="btn">Tecnologia &amp; Privacy</a>
+      <a href="/voicemail-aziendale.html" class="btn">Segreteria intelligente</a>
       <a href="/blog.html" class="btn">Leggi il Blog</a>
     </div>
   </div>
@@ -79,17 +92,18 @@
 <footer class="foot">
   <div class="wrap">
     <div class="inner">
-      <a href="/index.html" class="logo">
-        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+      <a href="/" class="logo">
+        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" loading="lazy" decoding="async">
         <span>Bintware</span>
       </a>
-      <div style="display:flex;gap:24px;flex-wrap:wrap">
-        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci</span>
-        <span>P.IVA IT 07207160487</span>
-        <span>Stack: Google Cloud · Vertex AI</span>
-        <span>Progettato secondo principi GDPR · Dati in UE</span>
-        <span>Fatto in Italia</span>
-        <a href="/privacy.html" style="color:var(--ink-mute)">Privacy</a>
+      <div class="foot-links">
+        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci · P.IVA IT 07207160487</span>
+        <span>Dati in UE (Milano) · Fatto in Italia</span>
+        <a href="/prezzi.html">Prezzi</a>
+        <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+        <a href="/easeaccess/supporto.html">App EaseAccess: Supporto</a>
+        <a href="/easeaccess/privacy.html">Privacy App</a>
+        <a href="/privacy.html">Privacy Sito</a>
       </div>
     </div>
   </div>

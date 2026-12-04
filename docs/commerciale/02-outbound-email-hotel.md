@@ -29,7 +29,7 @@ Annotare anche: nome esatto della struttura, località, dimensione stimata (n. c
 - **Un solo aggancio personalizzato**, preso dal loro sito (Passo 1). Non elencare tutti i problemi possibili: uno solo, quello più evidente per quella struttura.
 - **Un solo link**: `https://bintware.com/blog/voicemail-hotel-multilingue.html` (l'articolo fa il lavoro di spiegazione — l'email no).
 - Chiusura con una domanda semplice a cui è facile rispondere, non una richiesta di appuntamento.
-- **Niente prezzi in email.** Se il prezzo emerge dopo, solo le voci pubbliche: setup €1.500 e ~€0,25/min. Il canone mensile si presenta esclusivamente all'incontro.
+- **Niente prezzi in email.** Se il prezzo emerge dopo, rimandare a `https://bintware.com/prezzi.html`: avvio ~200–600 €, base condivisa a Milano 190 €/mese + consumo (~0,05 €/min Segreteria, 0,50 €/min Assistente Vocale Live in Flat, oppure credito prepagato passo passo; Google Cloud Dedicato su preventivo).
 - Niente gergo tecnico (no "SIP", no "Vertex", no "LLM"): si scrive a un albergatore, non a un IT.
 - Lingua: italiano. Inglese solo se la proprietà è chiaramente straniera.
 

@@ -113,31 +113,45 @@
 
   .article-body figure img{display:block;width:100%;height:auto}
 </style>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/#*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="top">
+<a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
+
+<nav class="top" aria-label="Principale">
   <div class="inner">
     <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <a href="../index.html" class="logo">
-      <img class="brand-logo" src="../asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+    <a href="/" class="logo">
+      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" fetchpriority="high">
       <span>Bintware</span>
     </a>
     <div class="links" id="nav-links">
-      <a href="../index.html#prodotto">Cosa facciamo</a>
-      <a href="../index.html#capacita">Soluzioni</a>
-      <a href="../index.html#tecnologia">Tecnologia</a>
-      <a href="../index.html#casi">Casi d'uso</a>
-      <a href="../index.html#lavoriamo">Come iniziare</a>
-      <a href="../index.html#listino">Prezzi</a>
-      <a href="../blog.html" style="color:var(--ink)">Blog</a>
-      <a href="../index.html#contatti">Contatti</a>
+      <a href="/#casi">Casi d'uso</a>
+      <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+      <a href="/prezzi.html">Prezzi</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/#contatti">Contatti</a>
     </div>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Valuta il tuo caso</a>
   </div>
 </nav>
 
+<main id="contenuto">
 <!-- ARTICLE HERO -->
 <header class="article-hero">
   <div class="wrap">
@@ -197,7 +211,7 @@
 
     <p>Non vendiamo l'AI come una scatola magica. La costruiamo come si costruisce un'infrastruttura: pezzo per pezzo, misurando i risultati, correggendo gli errori, documentando ogni scelta. La complessità non è un vezzo da ingegneri: è quella necessaria perché i risultati reggano sul lavoro vero, non solo nella dimostrazione.</p>
 
-    <p>Se stai pensando a una ricerca AI sui tuoi documenti, <a href="../index.html#capacita">guarda le soluzioni AI di Bintware</a> (o scopri come applichiamo questa architettura documentale e relazionale anche in ambito sanitario e sensibile con <a href="../secondo-paio-orecchie.html">anonimizzazione pre-AI e strutturazione delle visite mediche</a>). Quasi certamente il tuo caso è più complesso di quello che sembra. Per fortuna, anche la nostra esperienza.</p>
+    <p>Se stai pensando a una ricerca AI sui tuoi documenti, <a href="/#come-funziona">guarda come lavoriamo in Bintware</a> (o scopri come applichiamo questa architettura documentale e relazionale anche in ambito sanitario e sensibile con <a href="/secondo-paio-orecchie.html">anonimizzazione pre-AI e strutturazione delle visite mediche</a>). Quasi certamente il tuo caso è più complesso di quello che sembra. Per fortuna, anche la nostra esperienza.</p>
 
   </div>
 </article>
@@ -205,24 +219,29 @@
 <!-- ARTICLE FOOTER -->
 <div class="article-footer">
   <div class="wrap">
-    <a href="../blog.html" class="article-back">← Torna al blog</a>
+    <a href="/blog.html" class="article-back">← Torna al blog</a>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="article-back" style="color:var(--ink-dim)">Prenota una valutazione gratuita →</a>
   </div>
 </div>
+</main>
+
 
 <!-- FOOTER -->
 <footer class="foot">
   <div class="wrap">
     <div class="inner">
-      <a href="../index.html" class="logo">
-        <img class="brand-logo" src="../asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+      <a href="/" class="logo">
+        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" loading="lazy" decoding="async">
         <span>Bintware</span>
       </a>
-      <div style="display:flex;gap:24px;flex-wrap:wrap">
-        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci</span>
-        <span>P.IVA IT 07207160487</span>
-        <span>Stack: Google Cloud · Vertex AI</span>
-        <a href="../privacy.html" style="color:var(--ink-mute)">Privacy</a>
+      <div class="foot-links">
+        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci · P.IVA IT 07207160487</span>
+        <span>Dati in UE (Milano) · Fatto in Italia</span>
+        <a href="/prezzi.html">Prezzi</a>
+        <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+        <a href="/easeaccess/supporto.html">App EaseAccess: Supporto</a>
+        <a href="/easeaccess/privacy.html">Privacy App</a>
+        <a href="/privacy.html">Privacy Sito</a>
       </div>
     </div>
   </div>

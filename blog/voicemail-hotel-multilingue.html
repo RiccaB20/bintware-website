@@ -123,31 +123,45 @@
 
   .article-body h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin:32px 0 14px;color:var(--ink);letter-spacing:-0.01em}
 </style>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/#*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="top">
+<a href="#contenuto" class="skip-link visually-hidden">Vai al contenuto principale</a>
+
+<nav class="top" aria-label="Principale">
   <div class="inner">
     <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <a href="../index.html" class="logo">
-      <img class="brand-logo" src="../asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+    <a href="/" class="logo">
+      <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" fetchpriority="high">
       <span>Bintware</span>
     </a>
     <div class="links" id="nav-links">
-      <a href="../index.html#prodotto">Cosa facciamo</a>
-      <a href="../index.html#capacita">Soluzioni</a>
-      <a href="../index.html#tecnologia">Tecnologia</a>
-      <a href="../index.html#casi">Casi d'uso</a>
-      <a href="../index.html#lavoriamo">Come iniziare</a>
-      <a href="../index.html#listino">Prezzi</a>
-      <a href="../blog.html" style="color:var(--ink)">Blog</a>
-      <a href="../index.html#contatti">Contatti</a>
+      <a href="/#casi">Casi d'uso</a>
+      <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+      <a href="/prezzi.html">Prezzi</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/#contatti">Contatti</a>
     </div>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="btn primary"><span class="dot"></span>Valuta il tuo caso</a>
   </div>
 </nav>
 
+<main id="contenuto">
 <!-- ARTICLE HERO -->
 <header class="article-hero">
   <div class="wrap">
@@ -237,7 +251,7 @@
 
     <blockquote style="margin:32px 0;padding:20px 28px;border-left:3px solid var(--accent, rgba(255,255,255,.4));font-style:italic;color:var(--ink);font-size:18px;line-height:1.6;background:rgba(255,255,255,.02);border-radius:0 8px 8px 0">Una segreteria telefonica classica, per un hotel, è quasi inutile: l'ospite straniero che sente un messaggio registrato in italiano riattacca. Non lascia un messaggio in tedesco a un risponditore che non lo capirebbe.</blockquote>
 
-    <h2>Livello 1 — la voicemail che capisce le lingue</h2>
+    <h2>Segreteria &amp; Trascrizione — la segreteria che capisce le lingue</h2>
 
     <p>Il punto di ingresso è una voicemail intelligente multilingue. Per chi chiama, l'esperienza è semplice: quando la reception non può rispondere, una voce cortese — nella <em>sua</em> lingua — lo invita a lasciare il messaggio. Le lingue attive si definiscono in fase di setup, sui mercati reali della struttura: un hotel sul Garda attiverà tedesco e olandese, uno a Firenze inglese, francese e spagnolo.</p>
 
@@ -250,11 +264,11 @@
     <h3>3. Report per chi gestisce</h3>
     <p>Tutti i dati alimentano un report automatico: chiamate ricevute per fascia oraria, distribuzione per lingua e per motivo, tempi di richiamo. Il titolare vede per la prima volta quante richieste arrivano davvero fuori orario e quante in lingue diverse dall'italiano — dati che quasi nessuna struttura ha, e che da soli valgono la prova.</p>
 
-    <h2>Livello 2 — l'assistente vocale che dialoga (e fa da interprete)</h2>
+    <h2>Assistente Vocale Live — dialoga dal primo squillo (e fa da interprete)</h2>
 
-    <p>Il passo successivo è l'assistente vocale in tempo reale: l'AI non raccoglie un messaggio, <strong>conversa</strong> con l'ospite nella sua lingua, dal primo squillo. Risponde alle domande ricorrenti — orari, parcheggio, animali, colazione, come arrivare — che da sole occupano una fetta enorme del traffico telefonico. Raccoglie le richieste di prenotazione con date, ospiti e preferenze, e le passa alla reception come richieste strutturate pronte da confermare. E quando la conversazione richiede una persona, passa la mano al personale con tutto il contesto già raccolto.</p>
+    <p>Il passo successivo è l'<strong>Assistente Vocale Live</strong> in tempo reale: l'AI non raccoglie un messaggio, <strong>conversa</strong> con l'ospite nella sua lingua, dal primo squillo. Risponde alle domande ricorrenti — orari, parcheggio, animali, colazione, come arrivare — che da sole occupano una fetta enorme del traffico telefonico. Raccoglie le richieste di prenotazione con date, ospiti e preferenze, e le passa alla reception come richieste strutturate pronte da confermare. E quando la conversazione richiede una persona, passa la mano al personale con tutto il contesto già raccolto.</p>
 
-    <p>C'è poi una funzione che nel mondo hotel vale da sola il livello 2: <strong>l'interprete per il personale</strong>. Quando al telefono c'è un ospite che parla una lingua che chi è di turno non padroneggia, il sistema entra in conversazione come interprete simultaneo: l'ospite parla nella sua lingua, il receptionist ascolta e risponde in italiano, e la traduzione avviene in tempo reale nei due sensi. La reception delle 23 con il portiere da solo smette di essere il punto debole della struttura. Come funziona questo tipo di tecnologia lo abbiamo spiegato, senza tecnicismi, <a href="cos-e-interprete-vocale-sip-ai.html">nella guida all'interprete vocale SIP↔AI</a>.</p>
+    <p>C'è poi una funzione che nel mondo hotel vale da sola l'Assistente Vocale Live: <strong>l'interprete per il personale</strong>. Quando al telefono c'è un ospite che parla una lingua che chi è di turno non padroneggia, il sistema entra in conversazione come interprete simultaneo: l'ospite parla nella sua lingua, il receptionist ascolta e risponde in italiano, e la traduzione avviene in tempo reale nei due sensi. La reception delle 23 con il portiere da solo smette di essere il punto debole della struttura. Come funziona questo tipo di tecnologia lo abbiamo spiegato, senza tecnicismi, <a href="cos-e-interprete-vocale-sip-ai.html">nella guida all'interprete vocale tra telefono e AI</a>.</p>
 
     <h2>Una giornata in hotel, tre scenari</h2>
 
@@ -264,22 +278,22 @@
 
     <p><strong>Ore 21, ospite giapponese al telefono.</strong> Vuole spostare il transfer dell'indomani e anticipare la colazione. Il portiere di turno parla italiano e un inglese di servizio; l'ospite un inglese incerto. Con la funzione interprete, la conversazione avviene ciascuno nella propria lingua, in tempo reale, senza imbarazzo. La richiesta viene capita bene la prima volta — e l'ospite se lo ricorda quando lascia la recensione.</p>
 
-    <h2>Due livelli, una stessa infrastruttura</h2>
+    <h2>Due opzioni, una stessa infrastruttura</h2>
 
-    <p>Il modello economico è trasparente e senza tassa per postazione reception: si basa su <strong>1 Slot Cloud dedicato su Google Cloud Milano (190,00 €/mese</strong>, capace di gestire fino a 7.560 min/mese) più i minuti del piano scelto. Il contributo di setup tecnico standard (200 € per il livello 1, 600 € per il livello 2) è <strong>interamente azzerato a 0,00 € con impegno minimo di 6 mesi</strong>. Non si sceglie fra «economico» e «caro»: si sceglie il grado di automazione adatto alla struttura, e si può partire dal livello 1 e salire quando i numeri lo giustificano — l'infrastruttura sotto è la stessa.</p>
+    <p>Il modello economico è trasparente e senza tassa per singola postazione reception: c'è una sola base mensile su infrastruttura condivisa a Milano (<strong>190 €/mese</strong>, dati isolati e pannello base incluso; oppure <strong>Google Cloud Dedicato</strong> su preventivo) più il consumo effettivo. L'avvio iniziale una tantum dipende dalla complessità (indicativamente da <strong>~200 € a ~600 €</strong>). Non si sceglie fra «economico» e «caro»: si parte dalla modalità adatta alla struttura e si può salire quando i numeri lo giustificano, sulla stessa infrastruttura.</p>
 
-    <p>Il <strong>livello 1 — voicemail multilingue (Linea 2)</strong> è il punto di ingresso: nessun cambiamento per chi chiama quando la reception risponde, e una rete di sicurezza intelligente quando non può (da <strong>0,045 €/min in Piano Flat</strong>, es. 500 min/mese a <strong>212,50 €/mese</strong> tutto incluso, con scelta tra Blocco Automatico a Soglia «Zero Sorprese» e Continuità H24).</p>
+    <p><strong>Segreteria &amp; Trascrizione</strong> (multilingue) è il punto di ingresso: nessun cambiamento per chi chiama quando la reception risponde, e una rete di sicurezza intelligente quando non può (<strong>~0,05 €/min</strong>, es. ~10 messaggi/giorno = 500 min/mese a <strong>~215 €/mese</strong> tutto compreso, oppure con credito prepagato passo passo).</p>
 
-    <p>Il <strong>livello 2 — assistente vocale realtime (Linea 1)</strong> aggiunge la conversazione dal primo squillo e la funzione interprete per il personale, con una tariffa da <strong>0,362 €/min</strong> (Solo Voce Base) a <strong>0,502 €/min</strong> nella <strong>Suite Completa</strong> (es. 500 min/mese in Piano Flat a <strong>441,00 €/mese</strong>, con Dashboard Essential per 3 utenti inclusa). Accompagna i mesi di alta stagione esattamente quando ogni chiamata gestita vale di più.</p>
+    <p><strong>Assistente Vocale Live</strong> aggiunge la conversazione dal primo squillo e la funzione interprete per il personale, con una tariffa tonda di <strong>0,50 €/min in Flat</strong> tutto incluso (dialogo, trascrizione, report e pannello: es. ~10 chiamate/giorno = 500 min/mese a <strong>~440 €/mese</strong>) oppure con <strong>credito prepagato a consumo</strong>. Accompagna i mesi di alta stagione esattamente quando ogni chiamata gestita vale di più.</p>
 
-    <h3>Quando il livello 1 basta</h3>
+    <h3>Quando Segreteria &amp; Trascrizione basta</h3>
     <ul>
       <li>Struttura piccola o stagionalità corta: il problema principale sono le chiamate fuori orario e nei picchi, non il volume costante.</li>
       <li>Clientela estera concentrata su 1-2 mercati, richieste che tollerano un richiamo entro qualche ora.</li>
-      <li>Si preferisce che l'ospite non parli mai con una voce automatica in diretta: la voicemail resta un'esperienza tradizionale, l'intelligenza lavora dietro.</li>
+      <li>Si preferisce che l'ospite non parli mai con una voce automatica in diretta: la segreteria resta un'esperienza tradizionale, l'intelligenza lavora dietro.</li>
     </ul>
 
-    <h3>Quando ha senso il livello 2</h3>
+    <h3>Quando ha senso l'Assistente Vocale Live</h3>
     <ul>
       <li>Quota alta di clientela internazionale su più mercati, con la lingua come attrito quotidiano reale.</li>
       <li>Reception notturna scoperta o portiere unico: serve qualcuno che risponda <em>ora</em>, non un messaggio da richiamare.</li>
@@ -290,7 +304,7 @@
 
     <p>Costruire fiducia significa dire anche cosa il sistema non fa.</p>
 
-    <p>La voicemail multilingue non risolve la chiamata in tempo reale: l'ospite che vuole una risposta immediata e trova una segreteria — anche cortese, anche nella sua lingua — può comunque riattaccare. È il limite strutturale del livello asincrono, ed è il motivo per cui esiste il livello 2.</p>
+    <p>La segreteria multilingue non risolve la chiamata in tempo reale: l'ospite che vuole una risposta immediata e trova una segreteria — anche cortese, anche nella sua lingua — può comunque riattaccare. È il limite naturale della segreteria, ed è il motivo per cui esiste l'Assistente Vocale Live.</p>
 
     <p>L'assistente vocale, dal canto suo, non sostituisce l'ospitalità: non gestisce un reclamo delicato, non negozia un rimborso, non ha il calore di un padrone di casa che conosce l'ospite da dieci anni. Gestisce bene la prima fase — capire chi chiama, nella sua lingua, rispondere alle domande standard, raccogliere richieste strutturate — e passa la mano al personale per tutto il resto, col contesto già pronto. L'integrazione con il gestionale (PMS) o il channel manager della struttura si valuta caso per caso in fase di setup: non promettiamo integrazioni a catalogo, le verifichiamo sul sistema reale.</p>
 
@@ -300,11 +314,11 @@
 
     <h2>Quanto costa, e quanto si ripaga</h2>
 
-    <p>Per l'hotel della tabella sopra (mancato ricavo annuo €25.000-80.000; vedi anche l'analisi su <a href="economia-chiamate-perse.html">l'economia delle chiamate perse e la regola dei 5 minuti</a>), il conto è rapido: con <strong>Setup 0,00 €</strong> (su impegno minimo 6 mesi) e un canone da <strong>212,50 €/mese</strong> (Livello 1 Flat 500 min) o <strong>441,00 €/mese</strong> (Livello 2 Suite Completa Flat 500 min, IVA esclusa, soggetti a verifica tecnica), basta recuperare anche solo una prenotazione da weekend al mese perché l'investimento si ripaghi da solo — senza contare le commissioni OTA evitate sulle prenotazioni tornate dirette. I dettagli di listino e il confronto fra i due livelli sono nella <a href="../voicemail-aziendale.html">pagina dedicata alla voicemail intelligente</a>.</p>
+    <p>Per l'hotel della tabella sopra (mancato ricavo annuo €25.000-80.000; vedi anche l'analisi su <a href="economia-chiamate-perse.html">l'economia delle chiamate perse e la regola dei 5 minuti</a>), il conto è rapido: con un avvio iniziale indicativo tra ~200 € e ~600 € e un costo mensile da <strong>~215 €/mese</strong> (Segreteria &amp; Trascrizione, es. 500 min) o <strong>~440 €/mese</strong> (Assistente Vocale Live Flat 500 min, IVA esclusa, soggetti a verifica tecnica), basta recuperare anche solo una prenotazione da weekend al mese perché l'investimento si ripaghi da solo — senza contare le commissioni OTA evitate sulle prenotazioni tornate dirette. Trovi gli esempi di spesa e tutti i dettagli nella pagina <a href="/prezzi.html">Prezzi</a> e nella <a href="/voicemail-aziendale.html">pagina dedicata alla segreteria intelligente</a>.</p>
 
     <h2>Quando ha senso parlarne</h2>
 
-    <p>Non serve decidere in astratto. La discovery call è 30 minuti, gratuita, e serve a guardare insieme i numeri reali della struttura — chiamate al giorno, picchi, quota di clientela estera, buchi di copertura — per capire onestamente se basta il punto di ingresso o se i vostri flussi giustificano l'assistente vocale fin dal primo giorno. Risponde un founder, non un call center: si parla del problema, non di slide.</p>
+    <p>Non serve decidere in astratto. La valutazione gratuita è di 30 minuti e serve a guardare insieme i numeri reali della struttura — chiamate al giorno, picchi, quota di clientela estera, buchi di copertura — per capire onestamente se basta la Segreteria &amp; Trascrizione o se conviene l'Assistente Vocale Live fin dal primo giorno. Parli direttamente con chi progetta il sistema: niente slide generiche, si parla del tuo caso reale.</p>
 
   </div>
 </article>
@@ -312,24 +326,29 @@
 <!-- ARTICLE FOOTER -->
 <div class="article-footer">
   <div class="wrap">
-    <a href="../blog.html" class="article-back">← Torna al blog</a>
+    <a href="/blog.html" class="article-back">← Torna al blog</a>
     <a href="https://calendar.app.google/iP1uWr61k3mFBDKR7" target="_blank" rel="noopener" class="article-back" style="color:var(--ink-dim)">Prenota una valutazione gratuita →</a>
   </div>
 </div>
+</main>
+
 
 <!-- FOOTER -->
 <footer class="foot">
   <div class="wrap">
     <div class="inner">
-      <a href="../index.html" class="logo">
-        <img class="brand-logo" src="../asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32">
+      <a href="/" class="logo">
+        <img class="brand-logo" src="/asset/img/logo-bintware-v2.webp" alt="Bintware" width="32" height="32" loading="lazy" decoding="async">
         <span>Bintware</span>
       </a>
-      <div style="display:flex;gap:24px;flex-wrap:wrap">
-        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci</span>
-        <span>P.IVA IT 07207160487</span>
-        <span>Stack: Google Cloud · Vertex AI</span>
-        <a href="../privacy.html" style="color:var(--ink-mute)">Privacy</a>
+      <div class="foot-links">
+        <span>© 2026 Bintware · Riccardo &amp; Luca Baldacci · P.IVA IT 07207160487</span>
+        <span>Dati in UE (Milano) · Fatto in Italia</span>
+        <a href="/prezzi.html">Prezzi</a>
+        <a href="/tecnologia-e-sicurezza.html">Tecnologia &amp; Privacy</a>
+        <a href="/easeaccess/supporto.html">App EaseAccess: Supporto</a>
+        <a href="/easeaccess/privacy.html">Privacy App</a>
+        <a href="/privacy.html">Privacy Sito</a>
       </div>
     </div>
   </div>
